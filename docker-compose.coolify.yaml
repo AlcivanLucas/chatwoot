@@ -1,12 +1,12 @@
 # Chatwoot (fork AlcivanLucas) na Coolify: constroi a imagem do proprio repositorio.
 # Build pack: Docker Compose | Compose file: /docker-compose.coolify.yaml
-# Dominio: atribua o dominio ao servico "rails" (porta 3000) na tela da Coolify.
+# Dominio: atribua ao servico "rails" (porta 3000) na Coolify e defina FRONTEND_URL (com https://).
 x-chatwoot-env: &chatwoot-env
   RAILS_ENV: production
   NODE_ENV: production
   INSTALLATION_ENV: docker
   SECRET_KEY_BASE: ${SERVICE_PASSWORD_64_SECRETKEYBASE}
-  FRONTEND_URL: ${SERVICE_FQDN_RAILS}
+  FRONTEND_URL: ${FRONTEND_URL}
   DEFAULT_LOCALE: pt_BR
   ENABLE_ACCOUNT_SIGNUP: "false"
   FORCE_SSL: "true"
@@ -31,7 +31,6 @@ services:
     depends_on: [postgres, redis]
     environment:
       <<: *chatwoot-env
-      SERVICE_FQDN_RAILS_3000: ""
     entrypoint: docker/entrypoints/rails.sh
     command: sh -c "bundle exec rails db:chatwoot_prepare && exec bundle exec rails s -p 3000 -b 0.0.0.0"
     volumes: [storage_data:/app/storage]
