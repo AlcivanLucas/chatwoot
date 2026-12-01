@@ -9,5 +9,6 @@ class CreateKanbanStages < ActiveRecord::Migration[7.1]
     end
     add_column :conversations, :kanban_stage_id, :bigint
     add_index :conversations, :kanban_stage_id
+    add_column :conversations, :deal_value, :decimal, precision: 12, scale: 2
   end
 end
