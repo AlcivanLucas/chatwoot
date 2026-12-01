@@ -394,6 +394,9 @@ Rails.application.routes.draw do
             end
           end
           resources :labels, only: [:index, :show, :create, :update, :destroy]
+          resources :kanban_stages, only: [:create, :update, :destroy]
+          get 'kanban', to: 'kanban#index'
+          post 'kanban/move', to: 'kanban#move'
 
           resources :notifications, only: [:index, :update, :destroy] do
             collection do
