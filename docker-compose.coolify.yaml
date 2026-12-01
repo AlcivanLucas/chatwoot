@@ -1,0 +1,72 @@
+# Chatwoot (fork AlcivanLucas) na Coolify: constroi a imagem do proprio repositorio.
+# Build pack: Docker Compose | Compose file: /docker-compose.coolify.yaml
+# Dominio: atribua o dominio ao servico "rails" (porta 3000) na tela da Coolify.
+x-chatwoot-env: &chatwoot-env
+  RAILS_ENV: production
+  NODE_ENV: production
+  INSTALLATION_ENV: docker
+  SECRET_KEY_BASE: ${SERVICE_PASSWORD_64_SECRETKEYBASE}
+  FRONTEND_URL: ${SERVICE_FQDN_RAILS}
+  DEFAULT_LOCALE: pt_BR
+  ENABLE_ACCOUNT_SIGNUP: "false"
+  FORCE_SSL: "true"
+  POSTGRES_HOST: postgres
+  POSTGRES_DATABASE: chatwoot
+  POSTGRES_USERNAME: postgres
+  POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+  REDIS_URL: redis://:${SERVICE_PASSWORD_REDIS}@redis:6379
+  REDIS_PASSWORD: ${SERVICE_PASSWORD_REDIS}
+  RAILS_LOG_TO_STDOUT: "true"
+  SAFE_FETCH_ALLOW_PRIVATE_NETWORK: "true" # webhooks para a Evolution na rede interna
+
+services:
+  rails:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        NODE_OPTIONS: --max-old-space-size=3072 --openssl-legacy-provider
+    image: chatwoot-fork:latest
+    restart: unless-stopped
+    depends_on: [postgres, redis]
+    environment:
+      <<: *chatwoot-env
+      SERVICE_FQDN_RAILS_3000: ""
+    entrypoint: docker/entrypoints/rails.sh
+    command: sh -c "bundle exec rails db:chatwoot_prepare && exec bundle exec rails s -p 3000 -b 0.0.0.0"
+    volumes: [storage_data:/app/storage]
+
+  sidekiq:
+    image: chatwoot-fork:latest
+    restart: unless-stopped
+    depends_on: [rails]
+    environment:
+      <<: *chatwoot-env
+    command: bundle exec sidekiq -C config/sidekiq.yml
+    volumes: [storage_data:/app/storage]
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d chatwoot"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:alpine
+    restart: unless-stopped
+    command: sh -c 'redis-server --requirepass "$$REDIS_PASSWORD"'
+    environment:
+      REDIS_PASSWORD: ${SERVICE_PASSWORD_REDIS}
+    volumes: [redis_data:/data]
+
+volumes:
+  storage_data:
+  postgres_data:
+  redis_data:
