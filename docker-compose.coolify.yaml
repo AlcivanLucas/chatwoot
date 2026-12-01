@@ -25,7 +25,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       args:
-        NODE_OPTIONS: --max-old-space-size=3072 --openssl-legacy-provider
+        NODE_OPTIONS: --max-old-space-size=4096 --openssl-legacy-provider
     image: chatwoot-fork:latest
     restart: unless-stopped
     depends_on: [postgres, redis]
