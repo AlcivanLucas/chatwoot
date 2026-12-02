@@ -7,8 +7,8 @@
 # (insert_all). Sem callbacks: nada é reenviado ao WhatsApp, nem gera
 # notificação, webhook, relatório ou lead.
 class Evolution::HistoryImporter
-  PAGE_SIZE = 50
-  TIME_BUDGET = 8 # segundos por importação
+  PAGE_SIZE = 100
+  TIME_BUDGET = 12 # segundos por importação
   MARGIN = 2.seconds # evita duplicar a mensagem que originou a conversa
   WEBHOOK_PATTERN = %r{\A(?<base>https?://[^/]+(?:/[^?#]*?)?)/chatwoot/webhook/(?<instance>[^/?#]+)}
   SKIP_TYPES = %w[reactionMessage protocolMessage senderKeyDistributionMessage pollUpdateMessage editedMessage
@@ -58,6 +58,11 @@ class Evolution::HistoryImporter
     Message.insert_all(rows) # rubocop:disable Rails/SkipsModelValidations
     enqueue_media(rows)
     rows.size
+  end
+
+  # Ainda há histórico na Evolution para buscar nas próximas rolagens?
+  def more_history?
+    !exhausted?
   end
 
   # Baixa as mídias em segundo plano; o texto aparece na hora com um indicador.

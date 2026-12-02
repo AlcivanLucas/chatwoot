@@ -63,8 +63,8 @@ class Api::V1::Accounts::Conversations::MessagesController < Api::V1::Accounts::
   def import_whatsapp_history?
     return false if params[:after].present? || @messages.size >= 20
 
-    importer = Evolution::HistoryImporter.for(@conversation)
-    importer.present? && importer.import!(needed: 20 - @messages.size).positive?
+    @history_importer = Evolution::HistoryImporter.for(@conversation)
+    @history_importer.present? && @history_importer.import!(needed: 20 - @messages.size).positive?
   rescue Evolution::HistoryImporter::Error => e
     Rails.logger.warn("[evolution_history] conversa #{@conversation.id}: #{e.message}")
     false
