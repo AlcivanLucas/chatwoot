@@ -7,6 +7,7 @@ import { useAdmin } from 'dashboard/composables/useAdmin';
 import { useAlert } from 'dashboard/composables';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import { apiError } from 'dashboard/api/kanban';
 import { money } from '../helpers';
 
@@ -26,6 +27,7 @@ watch(
 );
 
 const newName = ref('');
+const newDialogRef = ref(null);
 const editingId = ref(null);
 const editName = ref('');
 
@@ -38,10 +40,16 @@ const attempt = async (action, payload) => {
   }
 };
 
+// Botão sempre ativo: abre uma janela pedindo o nome (antes o botão ficava
+// desabilitado até digitar no campo, e parecia quebrado).
+const openNew = () => {
+  newName.value = '';
+  newDialogRef.value?.open();
+};
 const create = async () => {
   const name = newName.value.trim();
   if (!name) return;
-  if (await attempt('create', name)) newName.value = '';
+  if (await attempt('create', name)) newDialogRef.value?.close();
 };
 
 const startEdit = pipeline => {
@@ -89,25 +97,13 @@ onMounted(() => store.dispatch('kanbanPipelines/get'));
           {{ t('SIDEBAR.KANBAN') }}
         </h1>
       </div>
-      <form
+      <Button
         v-if="isAdmin"
-        class="flex items-center gap-2"
-        @submit.prevent="create"
-      >
-        <Input
-          v-model="newName"
-          size="sm"
-          :placeholder="t('KANBAN.NEW_PIPELINE_PLACEHOLDER')"
-          class="w-56"
-        />
-        <Button
-          type="submit"
-          size="sm"
-          icon="i-lucide-plus"
-          :label="t('KANBAN.NEW_PIPELINE')"
-          :disabled="!newName.trim()"
-        />
-      </form>
+        size="sm"
+        icon="i-lucide-plus"
+        :label="t('KANBAN.NEW_PIPELINE')"
+        @click="openNew"
+      />
     </header>
 
     <p v-if="!list.length" class="p-6 text-sm text-n-slate-11">
@@ -198,5 +194,21 @@ onMounted(() => store.dispatch('kanbanPipelines/get'));
         </article>
       </template>
     </Draggable>
+    <Dialog
+      ref="newDialogRef"
+      :title="t('KANBAN.NEW_PIPELINE')"
+      :confirm-button-label="t('KANBAN.SAVE')"
+      :disable-confirm-button="!newName.trim()"
+      @confirm="create"
+    >
+      <form @submit.prevent="create">
+        <Input
+          v-model="newName"
+          :label="t('KANBAN.NEW_PIPELINE_PLACEHOLDER')"
+          :placeholder="t('KANBAN.NEW_PIPELINE_PLACEHOLDER')"
+          autofocus
+        />
+      </form>
+    </Dialog>
   </div>
 </template>
