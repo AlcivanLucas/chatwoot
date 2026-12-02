@@ -7,8 +7,10 @@ class Agents extends ApiClient {
     super('agents', { accountScoped: true });
   }
 
-  inviteLink(id) {
-    return axios.post(`${this.url}/${id}/invite_link`);
+  inviteLink(id, { afterCreate = false } = {}) {
+    return axios.post(`${this.url}/${id}/invite_link`, {
+      after_create: afterCreate || undefined,
+    });
   }
 
   bulkInvite({ emails }) {

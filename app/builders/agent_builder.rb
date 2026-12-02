@@ -31,7 +31,9 @@ class AgentBuilder
         reserve_invitation_email_capacity if user_needs_confirmation?
       end
     end
-    @user.send_confirmation_instructions if user_needs_confirmation?
+    # Sem SMTP o e-mail nunca chega, e montar o e-mail gera um novo token de senha
+    # que invalida o link de convite exibido ao admin (ver AgentsController#invite_link).
+    @user.send_confirmation_instructions if user_needs_confirmation? && ENV['SMTP_ADDRESS'].present?
     @user
   end
 

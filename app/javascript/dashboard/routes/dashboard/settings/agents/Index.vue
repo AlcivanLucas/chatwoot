@@ -91,6 +91,10 @@ const showEditAction = agent => {
   return currentUserId.value !== agent.id;
 };
 
+// Mesma regra do back-end (invite_link_error), para não exibir botão inútil.
+const showInviteAction = agent =>
+  showEditAction(agent) && (!agent.confirmed || agent.role !== 'administrator');
+
 const showDeleteAction = agent => {
   if (currentUserId.value === agent.id) {
     return false;
@@ -142,9 +146,10 @@ const closeDeletePopup = () => {
 const inviteDialogRef = ref(null);
 const invite = ref({ url: '', hours: 6, name: '' });
 
-const openInviteLink = async agent => {
+const openInviteLink = async (agent, { afterCreate = false } = {}) => {
   try {
-    const { data } = await AgentAPI.inviteLink(agent.id);
+    const { data } = await AgentAPI.inviteLink(agent.id, { afterCreate });
+    if (!data.url) return; // com SMTP o convite já foi por e-mail
     invite.value = {
       url: data.url,
       hours: data.expires_in_hours,
@@ -311,7 +316,7 @@ usePageCommands(() => [
           </div>
           <div class="flex justify-end gap-3">
             <Button
-              v-if="showEditAction(agent)"
+              v-if="showInviteAction(agent)"
               v-tooltip.top="$t('AGENT_MGMT.INVITE_LINK.BUTTON_TEXT')"
               icon="i-lucide-link"
               slate
@@ -342,7 +347,10 @@ usePageCommands(() => [
     </template>
 
     <woot-modal v-model:show="showAddPopup" :on-close="hideAddPopup">
-      <AddAgent @close="hideAddPopup" @created="openInviteLink" />
+      <AddAgent
+        @close="hideAddPopup"
+        @created="agent => openInviteLink(agent, { afterCreate: true })"
+      />
     </woot-modal>
 
     <woot-modal v-model:show="showEditPopup" :on-close="hideEditPopup">
