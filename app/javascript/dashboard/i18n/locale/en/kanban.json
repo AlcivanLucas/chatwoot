@@ -117,5 +117,21 @@
       "EMAIL": "Email",
       "NOTES": "Notes"
     }
+  },
+  "VIALOG": {
+    "TITLE": "Shipments (ViaLog)",
+    "LOADING": "Loading shipments...",
+    "EMPTY": "No shipments for this phone number.",
+    "ERROR": "ViaLog is unavailable",
+    "RETRY": "Try again",
+    "ROLE_RECIPIENT": "Recipient",
+    "ROLE_CUSTOMER": "Customer",
+    "INSERT": "Insert link",
+    "COPY": "Copy",
+    "OPEN": "Open",
+    "COPIED": "Link copied",
+    "COPY_FAILED": "Could not copy the link",
+    "MORE": "Show more ({count})",
+    "MESSAGE": "Hi! Track your shipment #{codigo}: {link}"
   }
 }

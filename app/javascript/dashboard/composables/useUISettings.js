@@ -15,6 +15,7 @@ export const DEFAULT_CONVERSATION_SIDEBAR_ITEMS_ORDER = Object.freeze([
   { name: 'stripe_customer' },
   { name: 'shopify_orders' },
   { name: 'leads' },
+  { name: 'vialog_encomendas' },
 ]);
 
 export const DEFAULT_CONTACT_SIDEBAR_ITEMS_ORDER = Object.freeze([

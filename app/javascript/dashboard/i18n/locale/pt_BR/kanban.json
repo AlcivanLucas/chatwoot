@@ -117,5 +117,21 @@
       "EMAIL": "E-mail",
       "NOTES": "Observações"
     }
+  },
+  "VIALOG": {
+    "TITLE": "Encomendas (ViaLog)",
+    "LOADING": "Carregando encomendas...",
+    "EMPTY": "Nenhuma encomenda para este número.",
+    "ERROR": "ViaLog indisponível",
+    "RETRY": "Tentar de novo",
+    "ROLE_RECIPIENT": "Destinatário",
+    "ROLE_CUSTOMER": "Cliente",
+    "INSERT": "Inserir link",
+    "COPY": "Copiar",
+    "OPEN": "Abrir",
+    "COPIED": "Link copiado",
+    "COPY_FAILED": "Não foi possível copiar o link",
+    "MORE": "Ver mais ({count})",
+    "MESSAGE": "Olá! Acompanhe sua encomenda #{codigo}: {link}"
   }
 }

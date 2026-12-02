@@ -509,6 +509,11 @@ Rails.application.routes.draw do
                 get :orders
               end
             end
+            resource :vialog, controller: 'vialog', only: [] do
+              collection do
+                get :encomendas
+              end
+            end
             resource :linear, controller: 'linear', only: [] do
               collection do
                 delete :destroy

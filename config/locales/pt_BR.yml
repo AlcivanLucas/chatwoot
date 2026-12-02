@@ -524,6 +524,10 @@ pt_BR:
       name: 'Tradutor do Google'
       short_description: 'Traduzir automaticamente mensagens de clientes para agentes.'
       description: "Integre o Google Tradutor para ajudar os agentes a traduzir facilmente as mensagens dos clientes. Esta integração detecta automaticamente o idioma e o converte para o idioma preferido do agente ou do administrador."
+    vialog:
+      name: 'ViaLog'
+      short_description: "Mostra as encomendas do contato no ViaLog dentro da conversa."
+      description: "Conecte o ViaLog para ver as encomendas ligadas ao telefone do contato dentro da conversa e inserir o link de rastreio na resposta."
     openai:
       name: 'OpenAI'
       short_description: 'Sugestões, resumos e aprimoramento de mensagem e resposta com IA.'

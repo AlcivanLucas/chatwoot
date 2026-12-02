@@ -541,6 +541,10 @@ en:
       name: 'Google Translate'
       short_description: 'Automatically translate customer messages for agents.'
       description: "Integrate Google Translate to help agents easily translate customer messages. This integration automatically detects the language and converts it to the agent's or admin's preferred language."
+    vialog:
+      name: 'ViaLog'
+      short_description: "Show the contact's shipments from ViaLog in the conversation."
+      description: "Connect ViaLog to see the shipments linked to the contact's phone number inside the conversation and insert the tracking link into the reply."
     openai:
       name: 'OpenAI'
       short_description: 'AI-powered reply suggestions, summarization, and message enhancement.'
