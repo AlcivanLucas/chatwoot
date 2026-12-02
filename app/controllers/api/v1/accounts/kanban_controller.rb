@@ -73,7 +73,7 @@ class Api::V1::Accounts::KanbanController < Api::V1::Accounts::BaseController
 
   # Uma query só para todos os cards da coluna (sem N+1).
   def unread_counts(cards)
-    Message.incoming.joins(:conversation).where(conversation_id: cards.map(&:id))
+    Message.incoming.reorder(nil).joins(:conversation).where(conversation_id: cards.map(&:id))
            .where('messages.created_at > COALESCE(conversations.agent_last_seen_at, ?)', Time.zone.at(0))
            .group(:conversation_id).count
   end
