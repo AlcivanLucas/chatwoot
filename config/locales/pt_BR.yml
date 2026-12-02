@@ -528,6 +528,10 @@ pt_BR:
       name: 'ViaLog'
       short_description: "Mostra as encomendas do contato no ViaLog dentro da conversa."
       description: "Conecte o ViaLog para ver as encomendas ligadas ao telefone do contato dentro da conversa e inserir o link de rastreio na resposta."
+    evolution_history:
+      name: 'Histórico do WhatsApp (Evolution)'
+      short_description: "Carrega as mensagens antigas do WhatsApp nas conversas."
+      description: "Carrega automaticamente o histórico de mensagens do WhatsApp guardado pela Evolution API ao abrir a conversa ou rolar para cima, em lotes, como no WhatsApp Web."
     openai:
       name: 'OpenAI'
       short_description: 'Sugestões, resumos e aprimoramento de mensagem e resposta com IA.'

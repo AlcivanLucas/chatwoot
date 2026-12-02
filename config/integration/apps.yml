@@ -243,6 +243,31 @@ vialog:
       },
     ]
   visible_properties: ['url']
+evolution_history:
+  id: evolution_history
+  logo: evolution_history.png
+  i18n_key: evolution_history
+  action: /evolution_history
+  hook_type: account
+  allow_multiple_hooks: false
+  settings_json_schema:
+    {
+      'type': 'object',
+      'properties': { 'api_key': { 'type': 'string' } },
+      'required': ['api_key'],
+      'additionalProperties': false,
+    }
+  settings_form_schema:
+    [
+      {
+        'label': 'API key da Evolution (AUTHENTICATION_API_KEY ou token da instância)',
+        'type': 'text',
+        'name': 'api_key',
+        'validation': 'required',
+        'validationName': 'API key',
+      },
+    ]
+  visible_properties: []
 dyte:
   id: dyte
   logo: dyte.png

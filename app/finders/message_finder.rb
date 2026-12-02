@@ -44,7 +44,15 @@ class MessageFinder
     return messages_latest if oversized_message_id?(before_id)
 
     before_id = normalized_message_id(before_id)
-    messages.reorder('created_at desc').where('id < ?', before_id).limit(20).reverse
+    # Pagina pela data (não pelo id): o histórico importado do WhatsApp entra
+    # depois, com ids maiores, mas datas mais antigas.
+    pivot = @conversation.messages.where(id: before_id).pick(:created_at)
+    scope = if pivot
+              messages.where('(messages.created_at, messages.id) < (?, ?)', pivot, before_id)
+            else
+              messages.where('messages.id < ?', before_id)
+            end
+    scope.reorder('messages.created_at desc, messages.id desc').limit(20).reverse
   end
 
   def messages_between(after_id, before_id)

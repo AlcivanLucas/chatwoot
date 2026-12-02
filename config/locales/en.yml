@@ -545,6 +545,10 @@ en:
       name: 'ViaLog'
       short_description: "Show the contact's shipments from ViaLog in the conversation."
       description: "Connect ViaLog to see the shipments linked to the contact's phone number inside the conversation and insert the tracking link into the reply."
+    evolution_history:
+      name: 'WhatsApp history (Evolution)'
+      short_description: "Loads older WhatsApp messages into conversations."
+      description: "Automatically loads the WhatsApp message history stored by Evolution API when a conversation is opened or scrolled up, in batches, like WhatsApp Web."
     openai:
       name: 'OpenAI'
       short_description: 'AI-powered reply suggestions, summarization, and message enhancement.'
