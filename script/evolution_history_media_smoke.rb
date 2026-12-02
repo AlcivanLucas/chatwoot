@@ -13,6 +13,7 @@ ActiveRecord::Base.transaction do
     { 'key' => { 'id' => 'DOC1', 'fromMe' => true }, 'messageType' => 'documentMessage', 'message' => { 'documentMessage' => { 'fileName' => 'nota.pdf' } }, 'messageTimestamp' => 2.days.ago.to_i },
     { 'key' => { 'id' => 'TXT1', 'fromMe' => false }, 'messageType' => 'conversation', 'message' => { 'conversation' => 'só texto' }, 'messageTimestamp' => 3.days.ago.to_i }
   ]
+  Evolution::HistoryImporter.define_method(:find_messages) { |_where, _page, _offset| [] }
   Evolution::HistoryImporter.define_method(:fetch_page) { |_jid, page| page == 1 ? recs : [] }
   Evolution::HistoryImporter.define_method(:download_media) do |id|
     id == 'IMG1' ? { 'base64' => png, 'mimetype' => 'image/png' } : { 'base64' => Base64.strict_encode64('%PDF-1.4 teste'), 'mimetype' => 'application/pdf', 'fileName' => 'nota.pdf' }

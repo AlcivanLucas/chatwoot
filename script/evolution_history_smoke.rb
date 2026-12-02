@@ -25,11 +25,18 @@ ActiveRecord::Base.transaction do
     { 'key' => { 'id' => "ID#{i}", 'fromMe' => i.even?, 'remoteJid' => '5586911112222@s.whatsapp.net' }, 'messageType' => type, 'message' => msg, 'messageTimestamp' => t, 'pushName' => 'X' }
   end
   calls = Hash.new(0)
-  Evolution::HistoryImporter.define_method(:fetch_page) { |jid, page| calls[jid] += 1; all.each_slice(50).to_a[page - 1] || [] }
+  # Evolution guarda tudo sob o @lid; o contato só tem o número. O lid é
+  # descoberto pela busca por key.remoteJidAlt.
+  lid = '99887766554433@lid'
+  Evolution::HistoryImporter.define_method(:find_messages) do |where, _page, _offset|
+    where.dig(:key, :remoteJidAlt) == '5586911112222@s.whatsapp.net' ? [{ 'key' => { 'remoteJid' => lid } }] : []
+  end
+  Evolution::HistoryImporter.define_method(:fetch_page) { |jid, page| calls[jid] += 1; jid == lid ? (all.each_slice(50).to_a[page - 1] || []) : [] }
   Rails.cache.clear
   enq_before = Sidekiq::Queue.all.sum(&:size)
   imp = Evolution::HistoryImporter.for(conv)
   check('importador aplicável à caixa API da Evolution') { imp.present? }
+  check('descobre o @lid a partir do número') { imp.send(:remote_jids).include?(lid) }
   n1 = imp.import!(needed: 20)
   check("1º lote grava 20 (gravou #{n1})") { n1 == 20 }
   imported = conv.messages.where("(content_attributes #>> '{}')::jsonb ->> 'imported_from' = 'whatsapp_history'")

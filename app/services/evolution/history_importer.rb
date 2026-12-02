@@ -93,8 +93,21 @@ class Evolution::HistoryImporter
       jids << @contact.identifier if @contact.identifier.to_s.include?('@')
       digits = @contact.phone_number.to_s.gsub(/\D/, '')
       jids << "#{digits}@s.whatsapp.net" if digits.length >= 10
-      jids.uniq
+      jids.uniq!
+      # O WhatsApp passou a identificar contatos por "@lid": a Evolution guarda as
+      # mensagens nesse JID e informa o número em key.remoteJidAlt.
+      (jids + jids.filter_map { |jid| lid_for(jid) if jid.end_with?('@s.whatsapp.net') }).uniq
     end
+  end
+
+  def lid_for(phone_jid)
+    Rails.cache.fetch(['evolution_lid', @instance, phone_jid], expires_in: 7.days) do
+      record = find_messages({ key: { remoteJidAlt: phone_jid } }, 1, 1).first
+      jid = record&.dig('key', 'remoteJid').to_s
+      jid.end_with?('@lid') ? jid : ''
+    end.presence
+  rescue Error
+    nil
   end
 
   # A mensagem mais antiga do contato nesta caixa, em qualquer conversa: assim a
@@ -133,11 +146,15 @@ class Evolution::HistoryImporter
   def exhausted_key(jid) = ['evolution_history_done', @conversation.id, jid]
 
   def fetch_page(jid, page)
+    find_messages({ key: { remoteJid: jid } }, page, PAGE_SIZE)
+  end
+
+  def find_messages(where, page, offset)
     uri = URI.parse("#{@base_url}/chat/findMessages/#{@instance}")
     request = Net::HTTP::Post.new(uri)
     request['apikey'] = @api_key
     request['Content-Type'] = 'application/json'
-    request.body = { where: { key: { remoteJid: jid } }, page: page, offset: PAGE_SIZE }.to_json
+    request.body = { where: where, page: page, offset: offset }.to_json
     response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https', open_timeout: 5, read_timeout: 8) do |http|
       http.request(request)
     end
