@@ -15,7 +15,7 @@ class Api::V1::Accounts::KanbanController < Api::V1::Accounts::BaseController
 
   def update_card
     conversation = find_conversation(params[:id])
-    conversation.update!(params.permit(:deal_value, :priority))
+    conversation.update!(params.permit(:deal_value, :priority, :kanban_due_on))
     head :ok
   end
 
@@ -26,7 +26,8 @@ class Api::V1::Accounts::KanbanController < Api::V1::Accounts::BaseController
     contact_inbox = ContactInboxBuilder.new(contact: contact, inbox: inbox).perform
     conversation = Conversation.create!(
       account_id: Current.account.id, inbox_id: inbox.id, contact_id: contact.id, contact_inbox_id: contact_inbox.id,
-      kanban_stage_id: Current.account.kanban_stages.find(params[:stage_id]).id, deal_value: params[:deal_value].presence
+      kanban_stage_id: Current.account.kanban_stages.find(params[:stage_id]).id, deal_value: params[:deal_value].presence,
+      priority: params[:priority].presence, kanban_due_on: params[:kanban_due_on].presence
     )
     render json: { id: conversation.display_id }
   end
@@ -79,10 +80,11 @@ class Api::V1::Accounts::KanbanController < Api::V1::Accounts::BaseController
 
   def card_json(conversation, unread)
     { id: conversation.display_id, status: conversation.status, priority: conversation.priority,
-      deal_value: conversation.deal_value, unread: unread, inbox_id: conversation.inbox_id,
+      deal_value: conversation.deal_value, due_on: conversation.kanban_due_on, unread: unread, inbox_id: conversation.inbox_id,
       inbox_name: conversation.inbox.name, channel_type: conversation.inbox.channel_type,
       contact_name: conversation.contact&.name, contact_thumbnail: conversation.contact&.avatar_url,
       assignee_id: conversation.assignee_id, assignee_name: conversation.assignee&.name,
+      assignee_thumbnail: conversation.assignee&.avatar_url,
       last_activity_at: conversation.last_activity_at.to_i }
   end
 end
