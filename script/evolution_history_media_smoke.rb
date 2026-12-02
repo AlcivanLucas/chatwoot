@@ -38,6 +38,13 @@ ActiveRecord::Base.transaction do
   Evolution::HistoryMediaJob.perform_now(conv.id, ids)
   check('rodar de novo não duplica anexos') { img.reload.attachments.count == 1 && doc.reload.attachments.count == 1 }
   check('texto continua sem anexo') { conv.messages.find_by(source_id: 'WAID:TXT1').attachments.none? }
+  # mídia antiga: o download falha e o indicador avisa
+  old = conv.messages.create!(account: acc, inbox: inbox, message_type: :incoming, sender: contact, content: "🎤 Áudio", source_id: 'WAID:OLD1', created_at: 30.days.ago)
+  Evolution::HistoryImporter.define_method(:download_media) { |_id| raise Evolution::HistoryImporter::Error, 'Failed to fetch stream' }
+  Evolution::HistoryMediaJob.perform_now(conv.id, [old.id])
+  check('mídia expirada fica marcada como indisponível') { old.reload.content == "🎤 Áudio #{Evolution::HistoryMediaJob::UNAVAILABLE}" && old.attachments.none? }
+  Evolution::HistoryMediaJob.perform_now(conv.id, [old.id])
+  check('não marca duas vezes') { old.reload.content.scan('não disponível').size == 1 }
   puts 'MEDIA SMOKE OK'
   raise ActiveRecord::Rollback
 end
