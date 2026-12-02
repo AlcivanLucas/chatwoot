@@ -243,3 +243,35 @@ Rotas: `kanban_overview` (`/kanban`), `kanban_pipeline` (`/kanban/:pipelineId`),
 - Build: `vite build` (container `node:24.22.1-alpine`, saída em `/tmp` do container) — **ok** (`built in 1m 4s`).
 - `node_modules` está no `.dockerignore` (linha 13) e no `.gitignore`.
 - Ainda não testado no navegador nem contra o back-end rodando (Fase 3).
+
+## Link de convite de agente (02/12/2026)
+
+**Pedido:** a produção não tem SMTP, então o convite de agente e o "Esqueceu a senha" nunca chegavam. O administrador agora vê o link e copia ele mesmo.
+
+- **Onde aparece:**
+  - Configurações → Agentes, ícone de corrente em cada agente;
+  - automaticamente, logo depois de "Adicionar agente".
+- **O que faz:** a janela mostra o link de criar senha (o mesmo do e-mail) e tem o botão "Copiar link". O link vale 6 horas, e gerar outro invalida o anterior.
+- **Endpoint:** `POST /api/v1/accounts/:id/agents/:agent_id/invite_link`, só para administrador.
+
+Decisões:
+
+- **D50 — Quem pode receber o link.**
+  - Convite pendente: sempre.
+  - Usuário já verificado: só se for **agente** (não administrador) e estiver **só nesta conta**.
+  - Nunca a própria conta do administrador nem um super admin.
+  - Motivo: um administrador não deve conseguir assumir o acesso de outro administrador, nem de quem participa de outras contas.
+- **D51 — Sem SMTP, não monta o e-mail de convite.** Montar o e-mail gera um novo token e invalidava o link exibido (bug encontrado no teste). Com `SMTP_ADDRESS` configurado, o e-mail segue normal, e a janela automática depois do cadastro não gera link, para não invalidar o do e-mail.
+- **D52 — SMTP opcional no compose.** Ver `docker-compose.coolify.yaml`. Preencher na Coolify faz os e-mails voltarem a funcionar.
+
+Teste local (navegador automatizado):
+
+- cadastrar o agente abre a janela com o link;
+- abrir o link deslogado, criar a senha e cair no painel;
+- o agente fica "Verificado".
+
+Teste da API:
+
+- administrador verificado → 422;
+- super admin → 422;
+- agente → 200.
