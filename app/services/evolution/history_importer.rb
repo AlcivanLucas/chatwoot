@@ -16,6 +16,10 @@ class Evolution::HistoryImporter
 
   class Error < StandardError; end
 
+  MEDIA_TYPES = %w[imageMessage videoMessage audioMessage stickerMessage documentMessage documentWithCaptionMessage ptvMessage].freeze
+
+  attr_reader :api_key, :base_url, :instance
+
   def self.for(conversation)
     hook = conversation.account.hooks.enabled.find_by(app_id: 'evolution_history')
     return if hook.blank? || hook.settings.to_h['api_key'].blank?
@@ -49,8 +53,36 @@ class Evolution::HistoryImporter
                          .sort_by { |r| -r['messageTimestamp'].to_i }
                          .first(needed)
     rows = build_rows(records)
-    Message.insert_all(rows) if rows.any? # rubocop:disable Rails/SkipsModelValidations
+    return 0 if rows.empty?
+
+    Message.insert_all(rows) # rubocop:disable Rails/SkipsModelValidations
+    enqueue_media(rows)
     rows.size
+  end
+
+  # Baixa as mídias em segundo plano; o texto aparece na hora com um indicador.
+  def enqueue_media(rows)
+    media_ids = rows.filter_map { |r| r[:source_id] if r[:content_attributes]['wa_media'] }
+    return if media_ids.empty?
+
+    ids = Message.where(conversation_id: @conversation.id, source_id: media_ids).pluck(:id)
+    Evolution::HistoryMediaJob.perform_later(@conversation.id, ids) if ids.any?
+  end
+
+  def download_media(wa_id)
+    uri = URI.parse("#{@base_url}/chat/getBase64FromMediaMessage/#{@instance}")
+    request = Net::HTTP::Post.new(uri)
+    request['apikey'] = @api_key
+    request['Content-Type'] = 'application/json'
+    request.body = { message: { key: { id: wa_id } }, convertToMp4: false }.to_json
+    response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https', open_timeout: 5, read_timeout: 60) do |http|
+      http.request(request)
+    end
+    raise Error, "Evolution respondeu #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+    JSON.parse(response.body)
+  rescue JSON::ParserError, Net::OpenTimeout, Net::ReadTimeout, SocketError, SystemCallError, OpenSSL::SSL::SSLError => e
+    raise Error, e.message
   end
 
   private
@@ -142,7 +174,7 @@ class Evolution::HistoryImporter
       message_type: from_me ? 1 : 0, status: from_me ? 1 : 0, content_type: 0, private: false,
       content: content, processed_message_content: content, source_id: source_id,
       sender_type: from_me ? nil : 'Contact', sender_id: from_me ? nil : @contact.id,
-      content_attributes: { 'imported_from' => 'whatsapp_history' },
+      content_attributes: { 'imported_from' => 'whatsapp_history', 'wa_media' => MEDIA_TYPES.include?(record['messageType']) || nil }.compact,
       created_at: created_at, updated_at: created_at
     }
   end
