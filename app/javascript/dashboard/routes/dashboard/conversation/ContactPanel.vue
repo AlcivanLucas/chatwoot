@@ -11,6 +11,7 @@ import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 
 import AccordionItem from 'dashboard/components/Accordion/AccordionItem.vue';
 import ContactConversations from './ContactConversations.vue';
+import ContactLeads from '../kanban/components/ContactLeads.vue';
 import ConversationAction from './ConversationAction.vue';
 import ConversationParticipant from './ConversationParticipant.vue';
 import ContactInfo from './contact/ContactInfo.vue';
@@ -247,6 +248,20 @@ onMounted(() => {
               "
             >
               <ContactConversations
+                :contact-id="contact.id"
+                :conversation-id="conversationId"
+              />
+            </AccordionItem>
+          </div>
+          <div v-else-if="element.name === 'leads'">
+            <AccordionItem
+              v-if="contact.id"
+              :title="$t('KANBAN.PANEL.TITLE')"
+              :is-open="isContactSidebarItemOpen('is_leads_open')"
+              compact
+              @toggle="value => toggleSidebarUIState('is_leads_open', value)"
+            >
+              <ContactLeads
                 :contact-id="contact.id"
                 :conversation-id="conversationId"
               />

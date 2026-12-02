@@ -106,6 +106,7 @@ class User < ApplicationRecord
   has_many :dashboard_apps, dependent: :nullify
   has_many :mentions, dependent: :destroy_async
   has_many :notes, dependent: :nullify
+  has_many :assigned_leads, foreign_key: 'assignee_id', class_name: 'Lead', dependent: :nullify, inverse_of: :assignee
   has_many :notification_settings, dependent: :destroy_async
   has_many :notification_subscriptions, dependent: :destroy_async
   has_many :notifications, dependent: :destroy_async

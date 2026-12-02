@@ -394,11 +394,22 @@ Rails.application.routes.draw do
             end
           end
           resources :labels, only: [:index, :show, :create, :update, :destroy]
-          resources :kanban_stages, only: [:create, :update, :destroy]
-          get 'kanban', to: 'kanban#index'
-          post 'kanban/move', to: 'kanban#move'
-          post 'kanban/cards', to: 'kanban#create_card'
-          patch 'kanban/cards/:id', to: 'kanban#update_card'
+          resources :kanban_pipelines, only: [:index, :create, :update, :destroy] do
+            post :reorder, on: :collection
+            get :board, on: :member
+            resources :stages, only: [:create, :update, :destroy], controller: 'kanban_pipelines/stages' do
+              post :reorder, on: :collection
+            end
+          end
+          resources :leads, only: [:index, :show, :create, :update, :destroy] do
+            post :move, on: :member
+          end
+          resources :customers, only: [:index, :show, :create, :update, :destroy] do
+            member do
+              post :contacts, action: :add_contact
+              delete 'contacts/:contact_id', action: :remove_contact
+            end
+          end
 
           resources :notifications, only: [:index, :update, :destroy] do
             collection do
