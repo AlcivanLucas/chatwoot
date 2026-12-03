@@ -171,7 +171,7 @@
     "PAYMENT_PENDING_AGENT": "Your account payment is past due. Please contact your administrator to resolve it.",
     "INSTALLATION_PAYMENT_PENDING": "Your installation payment is past due. Please open billing to avoid subscription cancellation.",
     "INSTALLATION_PAYMENT_PENDING_MEMBER": "Your installation payment is past due. Please contact your installation owner or super admin to resolve it.",
-    "UPGRADE": "Upgrade to continue using Chatwoot",
+    "UPGRADE": "Upgrade to continue using Sebs CRM",
     "LIMITS_UPGRADE": "アカウントの使用制限を超えました。プランをアップグレードして利用を続けてください。",
     "OPEN_BILLING": "請求情報を開く"
   },

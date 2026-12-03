@@ -4,8 +4,8 @@
     "TITLE": "Stripe",
     "DESCRIPTION": "View customer details, subscriptions, and invoices alongside your conversations.",
     "CONNECT": "连接",
-    "DISCONNECT": "Disconnect from Chatwoot",
-    "DISCONNECT_NOTE": "Disconnecting removes the saved credentials from Chatwoot. Uninstall the app in Stripe to revoke its access there.",
+    "DISCONNECT": "Disconnect from Sebs CRM",
+    "DISCONNECT_NOTE": "Disconnecting removes the saved credentials from Sebs CRM. Uninstall the app in Stripe to revoke its access there.",
     "CONNECTED": "已连接",
     "RECONNECT": "Reconnect Stripe",
     "REAUTHORIZATION_REQUIRED": "Reconnect required",
@@ -67,7 +67,7 @@
       },
       "HELP_TEXT": {
         "TITLE": "How to use the Shopify Integration?",
-        "BODY": "With this integration, your Shopify store ***{storeDomain}*** is connected to your Chatwoot workspace. Here's what you can do:\n\n**Track orders in conversations:** When you open a conversation, the Shopify sidebar will automatically display recent orders for the customer based on their email address. This gives your support team instant context without switching tabs.\n\n**Access order details:** View order status, fulfillment status, and total amount directly within the conversation panel."
+        "BODY": "With this integration, your Shopify store ***{storeDomain}*** is connected to your Sebs CRM workspace. Here's what you can do:\n\n**Track orders in conversations:** When you open a conversation, the Shopify sidebar will automatically display recent orders for the customer based on their email address. This gives your support team instant context without switching tabs.\n\n**Access order details:** View order status, fulfillment status, and total amount directly within the conversation panel."
       },
       "ERROR": "连接 Shopify 时出错，请重试。如问题持续，请联系支持。",
       "PENDING_INSTALL": {
@@ -118,7 +118,7 @@
       }
     },
     "HEADER": "集成设置",
-    "DESCRIPTION": "Chatwoot 集成了多种工具和服务，以提高团队效率。浏览以下列表以配置您喜欢的应用程序。",
+    "DESCRIPTION": "Sebs CRM 集成了多种工具和服务，以提高团队效率。浏览以下列表以配置您喜欢的应用程序。",
     "LEARN_MORE": "了解更多关于集成的信息",
     "LOADING": "正在获取集成",
     "SEARCH_PLACEHOLDER": "搜索集成...",
@@ -134,7 +134,7 @@
       "LEARN_MORE": "了解更多关于 Webhooks 的信息",
       "PAYWALL": {
         "TITLE": "付费方案支持 Webhook",
-        "AVAILABLE_ON": "使用 Webhook 接收 Chatwoot 账户中的实时事件。",
+        "AVAILABLE_ON": "使用 Webhook 接收 Sebs CRM 账户中的实时事件。",
         "UPGRADE_PROMPT": "升级到 Startups、Business 或 Enterprise 方案以使用 Webhook。",
         "UPGRADE_NOW": "立即升级",
         "CANCEL_ANYTIME": "您可以随时更改或取消方案。"
@@ -152,7 +152,7 @@
       "NO_RESULTS": "未找到符合搜索条件的 Webhook",
       "FORM": {
         "CANCEL": "取消",
-        "DESC": "Webhook 事件为您提供了有关 Chatwoot 账户中发生的事情的实时信息。请输入一个有效的 URL 来配置回调。",
+        "DESC": "Webhook 事件为您提供了有关 Sebs CRM 账户中发生的事情的实时信息。请输入一个有效的 URL 来配置回调。",
         "SUBSCRIPTIONS": {
           "LABEL": "事件",
           "EVENTS": {
@@ -187,7 +187,7 @@
       "HEADER_BTN_TXT": "添加新的 Webhook",
       "LOADING": "正在获取已添加的 Webhooks",
       "SEARCH_404": "没有任何项目符合此查询",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks 是 HTTP 回调，可以为每个账户定义。它们由诸如在 Chatwoot 中创建消息等事件触发。您可以为此账户创建多个 Webhooks。<br /><br /> 要创建一个 <b>Webhook</b>，点击 <b>添加新的 Webhook</b> 按钮。您也可以通过点击删除按钮删除任何现有的 Webhook。</p>",
+      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks 是 HTTP 回调，可以为每个账户定义。它们由诸如在 Sebs CRM 中创建消息等事件触发。您可以为此账户创建多个 Webhooks。<br /><br /> 要创建一个 <b>Webhook</b>，点击 <b>添加新的 Webhook</b> 按钮。您也可以通过点击删除按钮删除任何现有的 Webhook。</p>",
       "LIST": {
         "404": "此账户没有配置 Webhooks。",
         "TITLE": "管理 Webhooks",
@@ -235,8 +235,8 @@
       },
       "HELP_TEXT": {
         "TITLE": "使用 Slack 集成？",
-        "BODY": "通过此集成，所有传入的对话将同步到您的 Slack 工作区中的 ***{selectedChannelName}*** 频道。您可以直接在频道中管理所有客户对话，再也不会错过任何消息。\n\n以下是该集成的主要功能：\n\n**从 Slack 回复对话：** 要在 ***{selectedChannelName}*** Slack 频道中回复对话，只需输入您的消息并将其作为线程发送。这将通过 Chatwoot 创建对客户的回复。就是这么简单！\n\n**创建私密笔记：** 如果您想创建私密笔记而不是回复，请在消息开头加上 ***`note:`***。这将确保您的消息保持私密，不会对客户可见。\n\n**关联客服资料：** 如果在 Slack 上回复的人拥有与 Chatwoot 中相同电子邮件的客服资料，回复将自动与该客服资料关联。这意味着您可以轻松跟踪谁在何时说了什么。另一方面，如果回复者没有关联的客服资料，回复将显示为机器人资料。",
-        "BODY_ALERT": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace, so your team can pick them up as soon as they come in.\n\nThis integration is set to **Alerts only**, which means the Slack thread is a safe space for internal discussion. Anything your team posts there stays in Slack and is never sent to the customer.\n\n**Respond to the customer from Chatwoot:** Open the conversation from the link shared in the thread and reply from the Chatwoot dashboard. Replies and private notes added in Chatwoot keep appearing in the Slack thread, so everyone stays in the loop.",
+        "BODY": "通过此集成，所有传入的对话将同步到您的 Slack 工作区中的 ***{selectedChannelName}*** 频道。您可以直接在频道中管理所有客户对话，再也不会错过任何消息。\n\n以下是该集成的主要功能：\n\n**从 Slack 回复对话：** 要在 ***{selectedChannelName}*** Slack 频道中回复对话，只需输入您的消息并将其作为线程发送。这将通过 Sebs CRM 创建对客户的回复。就是这么简单！\n\n**创建私密笔记：** 如果您想创建私密笔记而不是回复，请在消息开头加上 ***`note:`***。这将确保您的消息保持私密，不会对客户可见。\n\n**关联客服资料：** 如果在 Slack 上回复的人拥有与 Sebs CRM 中相同电子邮件的客服资料，回复将自动与该客服资料关联。这意味着您可以轻松跟踪谁在何时说了什么。另一方面，如果回复者没有关联的客服资料，回复将显示为机器人资料。",
+        "BODY_ALERT": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace, so your team can pick them up as soon as they come in.\n\nThis integration is set to **Alerts only**, which means the Slack thread is a safe space for internal discussion. Anything your team posts there stays in Slack and is never sent to the customer.\n\n**Respond to the customer from Sebs CRM:** Open the conversation from the link shared in the thread and reply from the Sebs CRM dashboard. Replies and private notes added in Sebs CRM keep appearing in the Slack thread, so everyone stays in the loop.",
         "SELECTED": "已选择"
       },
       "MESSAGE_MODE": {
@@ -258,7 +258,7 @@
         "OPTION_LABEL": "选择一个频道",
         "UPDATE": "更新",
         "BUTTON_TEXT": "连接频道",
-        "DESCRIPTION": "您的 Slack 工作区现已与 Chatwoot 连接。但是，集成当前处于非活动状态。要激活集成并将频道连接到 Chatwoot，请点击下面的按钮。\n\n**注意：** 如果您尝试连接私有频道，请在进行此步骤之前将 Chatwoot 应用添加到 Slack 频道。",
+        "DESCRIPTION": "您的 Slack 工作区现已与 Sebs CRM 连接。但是，集成当前处于非活动状态。要激活集成并将频道连接到 Sebs CRM，请点击下面的按钮。\n\n**注意：** 如果您尝试连接私有频道，请在进行此步骤之前将 Sebs CRM 应用添加到 Slack 频道。",
         "ATTENTION_REQUIRED": "需要关注",
         "EXPIRED": "您的 Slack 集成已过期。要继续在 Slack 上接收消息，请删除该集成并重新连接您的工作区。"
       },
@@ -360,7 +360,7 @@
     "DASHBOARD_APPS": {
       "TITLE": "仪表板应用",
       "HEADER_BTN_TXT": "添加新的仪表板应用",
-      "SIDEBAR_TXT": "<p><b>仪表板应用</b></p><p>仪表板应用允许组织将应用程序嵌入 Chatwoot 仪表板中，以便为客服人员提供上下文信息。此功能允许您独立创建应用程序并将其嵌入仪表板中，以提供用户信息、他们的订单或以前的付款历史记录。</p><p>当您使用 Chatwoot 仪表板嵌入应用程序时，您的应用程序将作为窗口事件获取对话和联系人的上下文信息。在您的页面上实现消息事件的监听器以接收上下文信息。</p><p>要添加新的仪表板应用，请点击“添加新的仪表板应用”按钮。</p>",
+      "SIDEBAR_TXT": "<p><b>仪表板应用</b></p><p>仪表板应用允许组织将应用程序嵌入 Sebs CRM 仪表板中，以便为客服人员提供上下文信息。此功能允许您独立创建应用程序并将其嵌入仪表板中，以提供用户信息、他们的订单或以前的付款历史记录。</p><p>当您使用 Sebs CRM 仪表板嵌入应用程序时，您的应用程序将作为窗口事件获取对话和联系人的上下文信息。在您的页面上实现消息事件的监听器以接收上下文信息。</p><p>要添加新的仪表板应用，请点击“添加新的仪表板应用”按钮。</p>",
       "DESCRIPTION": "仪表板应用允许组织将应用程序嵌入仪表板中，以便为客服人员提供上下文信息。此功能允许您独立创建应用程序并将其嵌入仪表板中，以提供用户信息、他们的订单或以前的付款历史记录。",
       "LEARN_MORE": "了解更多关于仪表板应用的信息",
       "COUNT": "{n} 个仪表板应用",
@@ -1773,7 +1773,7 @@
           "ADD": "Add verified email",
           "EMAIL": "Contact email",
           "EMAIL_DESCRIPTION": "The contact's verified email address",
-          "HELP": "Filled by Chatwoot from the email the contact confirmed with a one-time code. Captain cannot see or change it in customer conversations."
+          "HELP": "Filled by Sebs CRM from the email the contact confirmed with a one-time code. Captain cannot see or change it in customer conversations."
         },
         "REQUEST_TEMPLATE": {
           "LABEL": "请求体模板（可选）",
@@ -1820,7 +1820,7 @@
       },
       "UPDATE_TOKEN": {
         "TITLE": "Update the token of {name}",
-        "DESCRIPTION": "Chatwoot checks the new token with the server before it saves it.",
+        "DESCRIPTION": "Sebs CRM checks the new token with the server before it saves it.",
         "CONFIRM": "Save token",
         "SUCCESS": "Token updated.",
         "ERROR": "Could not update the token."
@@ -1830,7 +1830,7 @@
         "FAILED": "Could not sign in to the server. Try again.",
         "ERROR": "Could not start the sign-in.",
         "OPENING_TITLE": "Opening the sign-in for {name}",
-        "OPENING_DESCRIPTION": "Chatwoot is setting up the sign-in with the server. Its sign-in page opens in a moment."
+        "OPENING_DESCRIPTION": "Sebs CRM is setting up the sign-in with the server. Its sign-in page opens in a moment."
       },
       "DELETE": {
         "TITLE": "Remove {name}?",
@@ -1863,7 +1863,7 @@
         "CHANGED": "Changed by the server",
         "NO_LIVE_TOOLS": "The server lists no tools.",
         "PARAMS_TITLE": "Decide who fills each parameter",
-        "PARAMS_DESCRIPTION": "Captain fills parameters from the conversation. Captain does not see a parameter that Chatwoot fills, so a customer cannot change it.",
+        "PARAMS_DESCRIPTION": "Captain fills parameters from the conversation. Captain does not see a parameter that Sebs CRM fills, so a customer cannot change it.",
         "NO_PARAMS": "No parameters. Captain calls this tool as it is.",
         "PARAM_COUNT": "{n} parameter | {n} parameters",
         "REQUIRED": "必填项",
@@ -1875,8 +1875,8 @@
         "FIXED_PLACEHOLDER": "Value",
         "HINTS": {
           "MODEL": "Captain fills this from the conversation.",
-          "VERIFIED_EMAIL": "Chatwoot fills this with the email the customer verified with a one-time code.",
-          "FIXED": "Chatwoot always sends this value.",
+          "VERIFIED_EMAIL": "Sebs CRM fills this with the email the customer verified with a one-time code.",
+          "FIXED": "Sebs CRM always sends this value.",
           "EMAIL": "This email is not verified. A customer could type someone else's.",
           "ID": "Captain fills this ID. A customer can pass any ID they know. Nothing checks that the record is theirs."
         },
@@ -1917,7 +1917,7 @@
           "HEADER_PLACEHOLDER": "Header name, such as X-API-Key",
           "URL_PLACEHOLDER": "mcp.example.com/mcp",
           "NEEDS_TOKEN": "This server needs an access token.",
-          "TOKEN_HELP": "Chatwoot stores it encrypted. Every customer conversation uses this one sign-in, so the server sees calls as coming from your business.",
+          "TOKEN_HELP": "Sebs CRM stores it encrypted. Every customer conversation uses this one sign-in, so the server sees calls as coming from your business.",
           "CUSTOM_HEADER": "Send it in a custom header",
           "CONNECT": "连接",
           "CONTINUE_TO": "Continue to {name}",

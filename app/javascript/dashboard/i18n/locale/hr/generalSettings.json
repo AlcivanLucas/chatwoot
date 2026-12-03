@@ -165,14 +165,14 @@
         "CUSTOM_EMAIL_DOMAIN_ENABLED": "You can receive emails in your custom domain now."
       }
     },
-    "UPDATE_CHATWOOT": "An update {latestChatwootVersion} for Chatwoot is available. Please update your instance.",
+    "UPDATE_CHATWOOT": "An update {latestChatwootVersion} for Sebs CRM is available. Please update your instance.",
     "LEARN_MORE": "Learn more",
     "PAYMENT_PENDING": "Plaćanje za vaš račun nije podmireno u roku. Ažurirajte podatke o plaćanju kako biste izbjegli otkazivanje pretplate.",
     "PAYMENT_PENDING_AGENT": "Plaćanje za vaš račun nije podmireno u roku. Obratite se administratoru radi rješavanja problema.",
     "INSTALLATION_PAYMENT_PENDING": "Plaćanje instalacije kasni. Otvorite naplatu kako biste izbjegli otkazivanje pretplate.",
     "INSTALLATION_PAYMENT_PENDING_MEMBER": "Plaćanje instalacije kasni. Za rješavanje problema obratite se vlasniku instalacije ili glavnom administratoru.",
-    "UPGRADE": "Upgrade to continue using Chatwoot",
-    "LIMITS_UPGRADE": "Your account has exceeded the usage limits, please upgrade your plan to continue using Chatwoot",
+    "UPGRADE": "Upgrade to continue using Sebs CRM",
+    "LIMITS_UPGRADE": "Your account has exceeded the usage limits, please upgrade your plan to continue using Sebs CRM",
     "OPEN_BILLING": "Open billing"
   },
   "FORMS": {

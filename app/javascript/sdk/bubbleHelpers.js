@@ -8,7 +8,7 @@ import {
 import { dispatchWindowEvent } from 'shared/helpers/CustomEventHelper';
 
 export const bubbleSVG =
-  'M240.808 240.808H122.123C56.6994 240.808 3.45695 187.562 3.45695 122.122C3.45695 56.7031 56.6994 3.45697 122.124 3.45697C187.566 3.45697 240.808 56.7031 240.808 122.122V240.808Z';
+  'M40 20H200A30 30 0 0 1 230 50V160A30 30 0 0 1 200 190H95L40 230V190A30 30 0 0 1 10 160V50A30 30 0 0 1 40 20Z';
 
 export const body = document.getElementsByTagName('body')[0];
 export const widgetHolder = document.createElement('div');

@@ -171,8 +171,8 @@
     "PAYMENT_PENDING_AGENT": "Hesabınızın ödemesi gecikmiştir. Sorunu çözmek için lütfen yöneticinizle iletişime geçin.",
     "INSTALLATION_PAYMENT_PENDING": "Your installation payment is past due. Please open billing to avoid subscription cancellation.",
     "INSTALLATION_PAYMENT_PENDING_MEMBER": "Your installation payment is past due. Please contact your installation owner or super admin to resolve it.",
-    "UPGRADE": "Chatwoot'u kullanmaya devam etmek için yükseltin",
-    "LIMITS_UPGRADE": "Hesabınız kullanım sınırlarını aştı, lütfen Chatwoot'u kullanmaya devam etmek için planınızı yükseltin",
+    "UPGRADE": "Sebs CRM'u kullanmaya devam etmek için yükseltin",
+    "LIMITS_UPGRADE": "Hesabınız kullanım sınırlarını aştı, lütfen Sebs CRM'u kullanmaya devam etmek için planınızı yükseltin",
     "OPEN_BILLING": "Fatura Detayları"
   },
   "FORMS": {
