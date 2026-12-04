@@ -16,7 +16,7 @@
     "CREATE_FLOW": {
       "CHANNEL": {
         "TITLE": "Choose Channel",
-        "BODY": "Choose the provider you want to integrate with Chatwoot."
+        "BODY": "Choose the provider you want to integrate with Sebs CRM."
       },
       "INBOX": {
         "TITLE": "Create Inbox",
@@ -42,7 +42,7 @@
         "PLACEHOLDER": "Enter your website name (eg: Acme Inc)"
       },
       "FB": {
-        "HELP": "PS: By signing in, we only get access to your Page's messages. Your private messages can never be accessed by Chatwoot.",
+        "HELP": "PS: By signing in, we only get access to your Page's messages. Your private messages can never be accessed by Sebs CRM.",
         "CHOOSE_PAGE": "Choose Page",
         "CHOOSE_PLACEHOLDER": "Select a page from the list",
         "INBOX_NAME": "Inbox Name",
@@ -404,7 +404,7 @@
           },
           "VERIFY": {
             "TITLE": "Provjerite vezu",
-            "DESCRIPTION": "Chatwoot provjerava pristup broju i postavlja vaš Meta webhook.",
+            "DESCRIPTION": "Sebs CRM provjerava pristup broju i postavlja vaš Meta webhook.",
             "NUMBER_ACCESS": "Pristup broju",
             "TEMPLATE_ACCESS": "Pristup predlošcima",
             "CALLBACK": "Povratni poziv webhooka",
@@ -614,7 +614,7 @@
       },
       "AUTH": {
         "TITLE": "Choose a channel",
-        "DESC": "Chatwoot supports live-chat widgets, Facebook Messenger, Twitter profiles, WhatsApp, Emails, etc., as channels. If you want to build a custom channel, you can create it using the API channel. To get started, choose one of the channels below.",
+        "DESC": "Sebs CRM supports live-chat widgets, Facebook Messenger, Twitter profiles, WhatsApp, Emails, etc., as channels. If you want to build a custom channel, you can create it using the API channel. To get started, choose one of the channels below.",
         "TITLE_NEXT": "Complete the setup",
         "TITLE_FINISH": "Voilà!",
         "CHANNEL": {
@@ -677,11 +677,11 @@
       },
       "DETAILS": {
         "TITLE": "Inbox Details",
-        "DESC": "From the dropdown below, select the Facebook Page you want to connect to Chatwoot. You can also give a custom name to your inbox for better identification."
+        "DESC": "From the dropdown below, select the Facebook Page you want to connect to Sebs CRM. You can also give a custom name to your inbox for better identification."
       },
       "FINISH": {
         "TITLE": "Nailed It!",
-        "DESC": "You have successfully finished integrating your Facebook Page with Chatwoot. Next time a customer messages your Page, the conversation will automatically appear on your inbox.<br>We are also providing you with a widget script that you can easily add to your website. Once this is live on your website, customers can message you right from your website without the help of any external tool and the conversation will appear right here, on Chatwoot.<br>Cool, huh? Well, we sure try to be :)"
+        "DESC": "You have successfully finished integrating your Facebook Page with Sebs CRM. Next time a customer messages your Page, the conversation will automatically appear on your inbox.<br>We are also providing you with a widget script that you can easily add to your website. Once this is live on your website, customers can message you right from your website without the help of any external tool and the conversation will appear right here, on Sebs CRM.<br>Cool, huh? Well, we sure try to be :)"
       },
       "EMAIL_PROVIDER": {
         "TITLE": "Select your email provider",
@@ -921,7 +921,7 @@
     "WIDGET_FEATURES": "Widget features",
     "TWILIO_HEALTH": {
       "TITLE": "Upravljajte svojim Twilio brojem",
-      "DESCRIPTION": "Provjerite Twilio račun, pošiljatelja i webhookove povezane s ovim pretincem. Ovdje su označene poteškoće zbog kojih Chatwoot ne može primati poruke ili pozive",
+      "DESCRIPTION": "Provjerite Twilio račun, pošiljatelja i webhookove povezane s ovim pretincem. Ovdje su označene poteškoće zbog kojih Sebs CRM ne može primati poruke ili pozive",
       "GO_TO_SETTINGS": "Idi na Twilio Console",
       "NO_DATA": "Health data is not available",
       "LOADING": "Dohvaćanje podataka o stanju iz usluge Twilio…",
@@ -1032,13 +1032,13 @@
           "MISSING_TWIML_APP": "TwiML aplikacija nije izrađena"
         },
         "HINTS": {
-          "NOT_SET": "Twilio nema postavljen webhook za ovog pošiljatelja pa ništa ne stiže u Chatwoot.",
+          "NOT_SET": "Twilio nema postavljen webhook za ovog pošiljatelja pa ništa ne stiže u Sebs CRM.",
           "URL_MISMATCH": "Twilio poziva drugi URL pa se promet šalje drugamo.",
-          "WRONG_HTTP_METHOD": "URL je ispravan, ali Twilio ga poziva metodom {method} umjesto POST, a Chatwoot odgovara samo na POST zahtjeve.",
+          "WRONG_HTTP_METHOD": "URL je ispravan, ali Twilio ga poziva metodom {method} umjesto POST, a Sebs CRM odgovara samo na POST zahtjeve.",
           "OVERRIDDEN_BY_NUMBER": "Za ovu je uslugu slanja poruka uključena mogućnost „Use webhook on number” pa Twilio zanemaruje webhook usluge.",
           "OVERRIDDEN_BY_APPLICATION": "S ovim je brojem povezana TwiML aplikacija pa Twilio koristi URL-ove aplikacije umjesto URL-ova broja. Uklonite tu poveznicu u usluzi Twilio Console.",
           "OVERRIDDEN_BY_TRUNK": "Ovaj je broj povezan sa SIP trunkom pa Twilio usmjerava pozive na trunk i potpuno zanemaruje webhookove za pozive. Uklonite poveznicu s trunkom u usluzi Twilio Console.",
-          "MISSING_TWIML_APP": "Chatwoot nema TwiML aplikaciju za ovaj broj pa nije moguće upućivati odlazne pozive."
+          "MISSING_TWIML_APP": "Sebs CRM nema TwiML aplikaciju za ovaj broj pa nije moguće upućivati odlazne pozive."
         }
       }
     },
@@ -1306,7 +1306,7 @@
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_TITLE": "Dodaj token za upravljanje poslovnim računom",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_TITLE": "Zamijeni token za upravljanje poslovnim računom",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_CONFIGURED": "Token za upravljanje poslovnim računom je postavljen",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUBHEADER": "Unesite token s pristupom ovom WhatsApp Business računu kada Chatwoot ne može dohvatiti njegove predloške poruka. Chatwoot koristi ovaj token samo za sinkronizaciju predložaka.",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUBHEADER": "Unesite token s pristupom ovom WhatsApp Business računu kada Sebs CRM ne može dohvatiti njegove predloške poruka. Sebs CRM koristi ovaj token samo za sinkronizaciju predložaka.",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_PLACEHOLDER": "Unesite token za upravljanje poslovnim računom",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_BUTTON": "Dodaj",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_BUTTON": "Zamijeni",
@@ -1383,7 +1383,7 @@
           "INBOX": "Pretinac",
           "PHONE_NUMBER": "Telefonski broj",
           "NOT_ENTERED": "Nije uneseno",
-          "VERIFY_NOTICE": "Chatwoot će provjeriti ove pristupne podatke s Metom prije primjene promjena. Ako provjera ne uspije, trenutačna konfiguracija neće se promijeniti.",
+          "VERIFY_NOTICE": "Sebs CRM će provjeriti ove pristupne podatke s Metom prije primjene promjena. Ako provjera ne uspije, trenutačna konfiguracija neće se promijeniti.",
           "BACK": "Natrag",
           "CANCEL": "Odustani",
           "CONTINUE": "Nastavi",
@@ -1405,7 +1405,7 @@
           },
           "REVIEW_MIGRATION": {
             "TITLE": "Pregledaj migraciju",
-            "DESCRIPTION": "Potvrdite podatke o vezi prije ponovnog povezivanja ovog pretinca. Chatwoot će provjeriti token, WABA račun i telefonski broj s Metom prije primjene promjena."
+            "DESCRIPTION": "Potvrdite podatke o vezi prije ponovnog povezivanja ovog pretinca. Sebs CRM će provjeriti token, WABA račun i telefonski broj s Metom prije primjene promjena."
           }
         }
       },
@@ -1751,7 +1751,7 @@
         "USER_MESSAGE": "Hi",
         "AGENT_MESSAGE": "Hello"
       },
-      "BRANDING_TEXT": "Pokreće Chatwoot",
+      "BRANDING_TEXT": "Pokreće Sebs CRM",
       "SCRIPT_SETTINGS": "\n      window.chatwootSettings = {options};"
     },
     "EMAIL_PROVIDERS": {

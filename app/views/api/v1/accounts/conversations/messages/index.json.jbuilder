@@ -5,6 +5,8 @@ json.meta do
   json.assignee @conversation.assignee.push_event_data if @conversation.assignee.present?
   json.agent_last_seen_at @conversation.agent_last_seen_at
   json.assignee_last_seen_at @conversation.assignee_last_seen_at
+  # Lote incompleto do histórico do WhatsApp não significa fim: avisa a tela.
+  json.more_history true if @history_importer&.more_history?
 end
 
 json.payload do

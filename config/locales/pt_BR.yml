@@ -506,16 +506,16 @@ pt_BR:
       description: 'O Painel de Aplicativos permite que você crie e incorpore aplicativos que exibem informações, pedidos ou histórico de pagamento, fornecendo mais contexto aos seus agentes de suporte ao cliente.'
     dyte:
       name: 'Cloudflare RealtimeKit'
-      short_description: 'Iniciar chamadas de vídeo/voz com clientes diretamente do Chatwoot.'
-      description: 'O Cloudflare RealtimeKit permite que seus atendentes iniciem chamadas de vídeo e voz com seus clientes diretamente pelo Chatwoot.'
+      short_description: 'Iniciar chamadas de vídeo/voz com clientes diretamente do Sebs CRM.'
+      description: 'O Cloudflare RealtimeKit permite que seus atendentes iniciem chamadas de vídeo e voz com seus clientes diretamente pelo Sebs CRM.'
       meeting_name: '%{agent_name} começou a reunião'
     slack:
       name: 'Slack'
       short_description: 'Receba notificações e responda as conversas diretamente no Slack.'
-      description: "Integre Chatwoot com Slack para manter seu time em sincronia. Essa integração permite que você receba notificações de novas conversas e as responda diretamente na interface do Slack."
+      description: "Integre Sebs CRM com Slack para manter seu time em sincronia. Essa integração permite que você receba notificações de novas conversas e as responda diretamente na interface do Slack."
     webhooks:
       name: 'Webhooks'
-      description: 'Eventos webhook fornecem atualizações sobre atividades em tempo real na sua conta Chatwoot. Você pode se inscrever em seus eventos preferidos, e o Chatwoot enviará as chamadas HTTP com as atualizações.'
+      description: 'Eventos webhook fornecem atualizações sobre atividades em tempo real na sua conta Sebs CRM. Você pode se inscrever em seus eventos preferidos, e o Sebs CRM enviará as chamadas HTTP com as atualizações.'
     dialogflow:
       name: 'Dialogflow'
       short_description: 'Crie chatbots para lidar com as consultas iniciais antes de transferir para agentes.'
@@ -524,6 +524,14 @@ pt_BR:
       name: 'Tradutor do Google'
       short_description: 'Traduzir automaticamente mensagens de clientes para agentes.'
       description: "Integre o Google Tradutor para ajudar os agentes a traduzir facilmente as mensagens dos clientes. Esta integração detecta automaticamente o idioma e o converte para o idioma preferido do agente ou do administrador."
+    vialog:
+      name: 'ViaLog'
+      short_description: "Mostra as encomendas do contato no ViaLog dentro da conversa."
+      description: "Conecte o ViaLog para ver as encomendas ligadas ao telefone do contato dentro da conversa e inserir o link de rastreio na resposta."
+    evolution_history:
+      name: 'Histórico do WhatsApp (Evolution)'
+      short_description: "Carrega as mensagens antigas do WhatsApp nas conversas."
+      description: "Carrega automaticamente o histórico de mensagens do WhatsApp guardado pela Evolution API ao abrir a conversa ou rolar para cima, em lotes, como no WhatsApp Web."
     openai:
       name: 'OpenAI'
       short_description: 'Sugestões, resumos e aprimoramento de mensagem e resposta com IA.'
@@ -636,7 +644,7 @@ pt_BR:
         too_many: 'não pode conter mais de %{limit} entradas'
         duplicate: 'não é possível repetir o mesmo nome de cabeçalho'
         invalid_name: '%{name} não é um nome de cabeçalho válido'
-        reserved: '%{name} é gerenciado pelo Chatwoot e não pode ser definido'
+        reserved: '%{name} é gerenciado pelo Sebs CRM e não pode ser definido'
         invalid_value: 'o valor de %{name} deve ser um texto fixo de até 1 KiB, sem placeholders nem caracteres de controle'
       param_schema:
         invalid: 'deve listar os parâmetros com campos conhecidos e valores simples'
@@ -816,7 +824,7 @@ pt_BR:
       default_locale: 'O idioma padrão não pode ser removido'
   installation:
     onboarding:
-      heading: 'Olá, boas-vindas ao Chatwoot 👋'
+      heading: 'Olá, boas-vindas ao Sebs CRM 👋'
       name: 'Nome'
       name_placeholder: 'Digite seu nome completo. Ex.: Bruce Wayne'
       company: 'Nome da empresa'
@@ -1151,7 +1159,7 @@ pt_BR:
       pages:
         general: 'Geral'
         internal: 'Interno'
-        internal_description: 'Chaves e opções usadas pelo Chatwoot Cloud'
+        internal_description: 'Chaves e opções usadas pelo Sebs CRM Cloud'
       configure: 'Configurar'
       enterprise_badge: 'EE'
       included: 'Incluído'
@@ -1161,13 +1169,13 @@ pt_BR:
       description: 'Atualize as configurações da instância e acesse o portal de cobrança'
       configure_title: 'Definir Configurações - %{config}'
       alert: 'Alerta!'
-      unauthorized_changes: 'Foram detectadas alterações não autorizadas em recursos premium do Chatwoot. Para continuar usando-as, faça upgrade do seu plano.'
+      unauthorized_changes: 'Foram detectadas alterações não autorizadas em recursos premium do Sebs CRM. Para continuar usando-as, faça upgrade do seu plano.'
       contact_for_help: 'Entre em contato para obter ajuda:'
       agents_over_limit: 'Você tem %{count} agentes. Adicione mais licenças para adicionar mais usuários.'
       current_plan: 'Plano atual'
       refresh: 'Atualizar'
       refresh_succeeded: 'Status da instância atualizado'
-      refresh_failed: 'Não foi possível conectar ao Chatwoot Hub. Tente novamente mais tarde.'
+      refresh_failed: 'Não foi possível conectar ao Sebs CRM Hub. Tente novamente mais tarde.'
       manage: 'Gerenciar'
       installation_identifier: 'Identificador da Instalação'
       need_help: 'Precisa de ajuda?'

@@ -19,6 +19,8 @@ import {
 import ButtonGroup from 'dashboard/components-next/buttonGroup/ButtonGroup.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import ConversationResolveAttributesModal from 'dashboard/components-next/ConversationWorkflow/ConversationResolveAttributesModal.vue';
+import CloseLeadModal from 'dashboard/routes/dashboard/kanban/components/CloseLeadModal.vue';
+import { leadsAPI } from 'dashboard/api/kanban';
 import { openCommandBar } from 'dashboard/modules/command-bar/openCommandBar';
 import { SNOOZE_CONVERSATION_PAGE } from 'dashboard/modules/command-bar/commands';
 
@@ -30,6 +32,7 @@ const { checkMissingAttributes } = useConversationRequiredAttributes();
 const arrowDownButtonRef = ref(null);
 const isLoading = ref(false);
 const resolveAttributesModalRef = ref(null);
+const closeLeadModalRef = ref(null);
 
 const [showActionsDropdown, toggleDropdown] = useToggle();
 const closeDropdown = () => toggleDropdown(false);
@@ -117,7 +120,31 @@ const onCmdOpenConversation = () => {
   toggleStatus(wootConstants.STATUS_TYPE.OPEN);
 };
 
-const onCmdResolveConversation = () => {
+// D63: antes de resolver, pergunta Ganho/Perdido do lead aberto da conversa.
+// Retorna false quando o agente cancela (a conversa não é resolvida).
+const confirmOpenLead = async () => {
+  let openLeads = [];
+  try {
+    const { data } = await leadsAPI.get({
+      conversation_id: currentChat.value.id,
+      open: 1,
+    });
+    openLeads = data.payload || [];
+  } catch {
+    // Sem resposta do Kanban a conversa é resolvida como antes.
+    return true;
+  }
+  if (!openLeads.length) return true;
+
+  const outcome = await closeLeadModalRef.value.open(openLeads[0], {
+    allowKeepOpen: true,
+  });
+  return outcome !== 'cancelled';
+};
+
+const onCmdResolveConversation = async () => {
+  if (!(await confirmOpenLead())) return;
+
   const currentCustomAttributes = currentChat.value.custom_attributes || {};
   const { hasMissing, missing } = checkMissingAttributes(
     currentCustomAttributes
@@ -155,8 +182,10 @@ const keyboardEvents = {
   },
   '$mod+Alt+KeyE': {
     action: async event => {
+      event.preventDefault();
       const { all, activeIndex, lastIndex } = getConversationParams();
-      onCmdResolveConversation();
+      // Espera a janela do lead antes de trocar de conversa.
+      await onCmdResolveConversation();
 
       if (activeIndex < lastIndex) {
         all[activeIndex + 1].click();
@@ -164,7 +193,6 @@ const keyboardEvents = {
         all[0].click();
         document.querySelector('.conversations-list').scrollTop = 0;
       }
-      event.preventDefault();
     },
   },
 };
@@ -259,5 +287,6 @@ useEmitter(CMD_RESOLVE_CONVERSATION, onCmdResolveConversation);
       ref="resolveAttributesModalRef"
       @submit="handleResolveWithAttributes"
     />
+    <CloseLeadModal ref="closeLeadModalRef" />
   </div>
 </template>

@@ -122,6 +122,16 @@
           "INPUT": "Search for agents"
         }
       }
+    },
+    "INVITE_LINK": {
+      "BUTTON_TEXT": "Invite link",
+      "TITLE": "Invite link for {name}",
+      "DESCRIPTION": "Send this link to the agent. It lets them set their own password and is valid for {hours} hours. Generating a new link invalidates the previous one.",
+      "COPY": "Copy link",
+      "CLOSE": "Close",
+      "COPIED": "Link copied",
+      "COPY_FAILED": "Could not copy. Select the link and press Ctrl+C.",
+      "ERROR": "Could not generate the link"
     }
   }
 }

@@ -3,6 +3,7 @@ class Api::V1::Accounts::Conversations::MessagesController < Api::V1::Accounts::
 
   def index
     @messages = message_finder.perform
+    @messages = message_finder.perform if import_whatsapp_history?
   end
 
   def create
@@ -56,6 +57,18 @@ class Api::V1::Accounts::Conversations::MessagesController < Api::V1::Accounts::
   end
 
   private
+
+  # Sem mais mensagens antigas no Chatwoot: busca o lote anterior no histórico
+  # que a Evolution guarda (app "Histórico do WhatsApp" ativo na conta).
+  def import_whatsapp_history?
+    return false if params[:after].present? || @messages.size >= 20
+
+    @history_importer = Evolution::HistoryImporter.for(@conversation)
+    @history_importer.present? && @history_importer.import!(needed: 20 - @messages.size).positive?
+  rescue Evolution::HistoryImporter::Error => e
+    Rails.logger.warn("[evolution_history] conversa #{@conversation.id}: #{e.message}")
+    false
+  end
 
   def translation_provider
     'google_translate'

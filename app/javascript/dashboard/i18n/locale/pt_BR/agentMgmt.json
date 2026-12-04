@@ -122,6 +122,16 @@
           "INPUT": "Pesquisar por agentes"
         }
       }
+    },
+    "INVITE_LINK": {
+      "BUTTON_TEXT": "Link de convite",
+      "TITLE": "Link de convite para {name}",
+      "DESCRIPTION": "Envie este link para o agente. Ele serve para o agente criar a própria senha e vale por {hours} horas. Gerar um link novo invalida o anterior.",
+      "COPY": "Copiar link",
+      "CLOSE": "Fechar",
+      "COPIED": "Link copiado",
+      "COPY_FAILED": "Não foi possível copiar. Selecione o link e use Ctrl+C.",
+      "ERROR": "Não foi possível gerar o link"
     }
   }
 }

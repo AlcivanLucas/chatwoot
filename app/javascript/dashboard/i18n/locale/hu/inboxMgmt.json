@@ -42,7 +42,7 @@
         "PLACEHOLDER": "Add meg weboldalad nevét (pl.: Példa Kft.)"
       },
       "FB": {
-        "HELP": "UI: A bejelentkezéseddel csak az oldalad üzeneteihez kapunk hozzáférést. Privát üzeneteidhez sosem férhet hozzá a Chatwoot.",
+        "HELP": "UI: A bejelentkezéseddel csak az oldalad üzeneteihez kapunk hozzáférést. Privát üzeneteidhez sosem férhet hozzá a Sebs CRM.",
         "CHOOSE_PAGE": "Oldal kiválasztása",
         "CHOOSE_PLACEHOLDER": "Válaszd ki az oldalt a listából",
         "INBOX_NAME": "Fiók név",
@@ -50,7 +50,7 @@
         "PICK_NAME": "Pick a Name for your Inbox",
         "PICK_A_VALUE": "Válassz értéket",
         "CREATE_INBOX": "Fiók létrehozása",
-        "RESTRICTED_WARNING": "A Facebook-postafiók létrehozása átmenetileg nem érhető el a Meta API-jának hibája miatt. A problémát nem a Chatwoot okozza. A Meta csapatával együttműködve dolgozunk a mielőbbi megoldáson.",
+        "RESTRICTED_WARNING": "A Facebook-postafiók létrehozása átmenetileg nem érhető el a Meta API-jának hibája miatt. A problémát nem a Sebs CRM okozza. A Meta csapatával együttműködve dolgozunk a mielőbbi megoldáson.",
         "STATUS_LINK": "Állapotfrissítések megtekintése"
       },
       "INSTAGRAM": {
@@ -64,8 +64,8 @@
         "ERROR_AUTH": "There was an error connecting to Instagram, please try again",
         "NEW_INBOX_SUGGESTION": "This Instagram account was previously linked to a different inbox and has now been migrated here. All new messages will appear here. The old inbox will no longer be able to send or receive messages for this account.",
         "DUPLICATE_INBOX_BANNER": "This Instagram account was migrated to the new Instagram channel inbox. You won’t be able to send/receive Instagram messages from this inbox anymore.",
-        "RESTRICTED_WARNING": "Az Instagram-postafiók létrehozása átmenetileg nem érhető el a Meta API-jának hibája miatt. A problémát nem a Chatwoot okozza. A Meta csapatával együttműködve dolgozunk a mielőbbi megoldáson.",
-        "SETTINGS_RESTRICTED_WARNING": "Az Instagramon zajló üzenetküldést jelenleg a Meta oldalán fellépő API szintű probléma érinti, nem a Chatwoot hibája. Egyes üzenetek vagy műveletek késhetnek vagy átmenetileg nem érhetők el. A hiba mielőbbi elhárításán szorosan együttműködünk a Metával.",
+        "RESTRICTED_WARNING": "Az Instagram-postafiók létrehozása átmenetileg nem érhető el a Meta API-jának hibája miatt. A problémát nem a Sebs CRM okozza. A Meta csapatával együttműködve dolgozunk a mielőbbi megoldáson.",
+        "SETTINGS_RESTRICTED_WARNING": "Az Instagramon zajló üzenetküldést jelenleg a Meta oldalán fellépő API szintű probléma érinti, nem a Sebs CRM hibája. Egyes üzenetek vagy műveletek késhetnek vagy átmenetileg nem érhetők el. A hiba mielőbbi elhárításán szorosan együttműködünk a Metával.",
         "STATUS_LINK": "Állapotfrissítések megtekintése"
       },
       "TIKTOK": {
@@ -404,7 +404,7 @@
           },
           "VERIFY": {
             "TITLE": "Kapcsolat ellenőrzése",
-            "DESCRIPTION": "A Chatwoot ellenőrzi a telefonszámhoz való hozzáférést, és beállítja a Meta webhookot.",
+            "DESCRIPTION": "A Sebs CRM ellenőrzi a telefonszámhoz való hozzáférést, és beállítja a Meta webhookot.",
             "NUMBER_ACCESS": "Telefonszám-hozzáférés",
             "TEMPLATE_ACCESS": "Sablonhozzáférés",
             "CALLBACK": "Webhook visszahívási URL",
@@ -614,7 +614,7 @@
       },
       "AUTH": {
         "TITLE": "Csatorna kiválasztása",
-        "DESC": "Chatwoot supports live-chat widgets, Facebook Messenger, Twitter profiles, WhatsApp, Emails, etc., as channels. If you want to build a custom channel, you can create it using the API channel. To get started, choose one of the channels below.",
+        "DESC": "Sebs CRM supports live-chat widgets, Facebook Messenger, Twitter profiles, WhatsApp, Emails, etc., as channels. If you want to build a custom channel, you can create it using the API channel. To get started, choose one of the channels below.",
         "TITLE_NEXT": "Complete the setup",
         "TITLE_FINISH": "Voilà!",
         "CHANNEL": {
@@ -921,7 +921,7 @@
     "WIDGET_FEATURES": "Widget features",
     "TWILIO_HEALTH": {
       "TITLE": "Twilio-szám kezelése",
-      "DESCRIPTION": "Ellenőrizze a postafiókhoz tartozó Twilio-fiókot, küldőt és webhookokat. Itt jelöljük azokat az adatokat, amelyeket a Chatwoot nem tud fogadni.",
+      "DESCRIPTION": "Ellenőrizze a postafiókhoz tartozó Twilio-fiókot, küldőt és webhookokat. Itt jelöljük azokat az adatokat, amelyeket a Sebs CRM nem tud fogadni.",
       "GO_TO_SETTINGS": "Ugrás a Twilio Console felületére",
       "NO_DATA": "Health data is not available",
       "LOADING": "Twilio állapotadatainak lekérése…",
@@ -1034,7 +1034,7 @@
         "HINTS": {
           "NOT_SET": "A Twiliohoz nincs webhook beállítva ehhez a küldőhöz, ezért semmi sem érkezik meg a Chatwoothoz.",
           "URL_MISMATCH": "A Twilio egy másik URL-t hív meg, ezért a forgalom máshová érkezik.",
-          "WRONG_HTTP_METHOD": "Az URL megfelelő, de a Twilio {method} metódussal hívja meg POST helyett, a Chatwoot pedig csak POST-kérésekre válaszol.",
+          "WRONG_HTTP_METHOD": "Az URL megfelelő, de a Twilio {method} metódussal hívja meg POST helyett, a Sebs CRM pedig csak POST-kérésekre válaszol.",
           "OVERRIDDEN_BY_NUMBER": "Ennél az üzenetküldő szolgáltatásnál be van kapcsolva a „Webhook használata a telefonszámon” beállítás, ezért a Twilio figyelmen kívül hagyja a szolgáltatás webhookját.",
           "OVERRIDDEN_BY_APPLICATION": "Ehhez a telefonszámhoz TwiML-alkalmazás van rendelve, ezért a Twilio az alkalmazás URL-jeit használja a telefonszám URL-jei helyett. Válassza le a Twilio Console-ban.",
           "OVERRIDDEN_BY_TRUNK": "Ez a telefonszám SIP-trunkhoz van rendelve, ezért a Twilio azon keresztül irányítja a hívásokat, és teljesen figyelmen kívül hagyja a hanghívási webhookokat. Válassza le a trunkot a Twilio Console-ban.",
@@ -1306,7 +1306,7 @@
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_TITLE": "Üzleti fiók kezelési token hozzáadása",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_TITLE": "Üzleti fiók kezelési token cseréje",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_CONFIGURED": "Az üzleti fiók kezelési token beállítva",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUBHEADER": "Adjon meg olyan tokent, amely hozzáfér ehhez a WhatsApp üzleti fiókhoz, ha a Chatwoot nem tudja lekérni az üzenetsablonokat. A Chatwoot ezt a tokent kizárólag a sablonok szinkronizálásához használja.",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUBHEADER": "Adjon meg olyan tokent, amely hozzáfér ehhez a WhatsApp üzleti fiókhoz, ha a Sebs CRM nem tudja lekérni az üzenetsablonokat. A Sebs CRM ezt a tokent kizárólag a sablonok szinkronizálásához használja.",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_PLACEHOLDER": "Adja meg az üzleti fiók kezelési tokent",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_BUTTON": "Hozzáadás",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_BUTTON": "Csere",
@@ -1383,7 +1383,7 @@
           "INBOX": "Fiók",
           "PHONE_NUMBER": "Telefonszám",
           "NOT_ENTERED": "Nincs megadva",
-          "VERIFY_NOTICE": "A Chatwoot a módosítások alkalmazása előtt ellenőrzi ezeket a hitelesítő adatokat a Metánál. Sikertelen ellenőrzés esetén a jelenlegi beállítások változatlanok maradnak.",
+          "VERIFY_NOTICE": "A Sebs CRM a módosítások alkalmazása előtt ellenőrzi ezeket a hitelesítő adatokat a Metánál. Sikertelen ellenőrzés esetén a jelenlegi beállítások változatlanok maradnak.",
           "BACK": "Vissza",
           "CANCEL": "Mégse",
           "CONTINUE": "Continue",
@@ -1405,7 +1405,7 @@
           },
           "REVIEW_MIGRATION": {
             "TITLE": "Átállás áttekintése",
-            "DESCRIPTION": "A postafiók újracsatlakoztatása előtt ellenőrizze a kapcsolat adatait. A módosítások alkalmazása előtt a Chatwoot ellenőrzi a tokent, a WABA-t és a telefonszámot a Metánál."
+            "DESCRIPTION": "A postafiók újracsatlakoztatása előtt ellenőrizze a kapcsolat adatait. A módosítások alkalmazása előtt a Sebs CRM ellenőrzi a tokent, a WABA-t és a telefonszámot a Metánál."
           }
         }
       },
@@ -1751,7 +1751,7 @@
         "USER_MESSAGE": "Hello",
         "AGENT_MESSAGE": "Hello"
       },
-      "BRANDING_TEXT": "Chatwoot",
+      "BRANDING_TEXT": "Sebs CRM",
       "SCRIPT_SETTINGS": "\nwindow.chatwootSettings = {options};"
     },
     "EMAIL_PROVIDERS": {

@@ -11,6 +11,8 @@ import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 
 import AccordionItem from 'dashboard/components/Accordion/AccordionItem.vue';
 import ContactConversations from './ContactConversations.vue';
+import ContactLeads from '../kanban/components/ContactLeads.vue';
+import VialogEncomendas from './vialog/VialogEncomendas.vue';
 import ConversationAction from './ConversationAction.vue';
 import ConversationParticipant from './ConversationParticipant.vue';
 import ContactInfo from './contact/ContactInfo.vue';
@@ -58,6 +60,13 @@ const isShopifyFeatureEnabled = computed(
 );
 
 const { isCloudFeatureEnabled } = useAccount();
+
+// Seção "Encomendas" só existe com o app ViaLog ativado na conta.
+const vialogIntegration = useFunctionGetter(
+  'integrations/getIntegration',
+  'vialog'
+);
+const isVialogEnabled = computed(() => !!vialogIntegration.value?.enabled);
 
 const isLinearFeatureEnabled = computed(() =>
   isCloudFeatureEnabled(FEATURE_FLAGS.LINEAR)
@@ -248,6 +257,38 @@ onMounted(() => {
             >
               <ContactConversations
                 :contact-id="contact.id"
+                :conversation-id="conversationId"
+              />
+            </AccordionItem>
+          </div>
+          <div v-else-if="element.name === 'leads'">
+            <AccordionItem
+              v-if="contact.id"
+              :title="$t('KANBAN.PANEL.TITLE')"
+              :is-open="isContactSidebarItemOpen('is_leads_open')"
+              compact
+              @toggle="value => toggleSidebarUIState('is_leads_open', value)"
+            >
+              <ContactLeads
+                :contact-id="contact.id"
+                :conversation-id="conversationId"
+              />
+            </AccordionItem>
+          </div>
+          <div
+            v-else-if="element.name === 'vialog_encomendas' && isVialogEnabled"
+          >
+            <AccordionItem
+              :title="$t('VIALOG.TITLE')"
+              :is-open="isContactSidebarItemOpen('is_vialog_encomendas_open')"
+              compact
+              @toggle="
+                value =>
+                  toggleSidebarUIState('is_vialog_encomendas_open', value)
+              "
+            >
+              <VialogEncomendas
+                v-if="isContactSidebarItemOpen('is_vialog_encomendas_open')"
                 :conversation-id="conversationId"
               />
             </AccordionItem>

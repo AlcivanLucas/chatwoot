@@ -18,6 +18,14 @@ x-chatwoot-env: &chatwoot-env
   REDIS_PASSWORD: ${SERVICE_PASSWORD_REDIS}
   RAILS_LOG_TO_STDOUT: "true"
   SAFE_FETCH_ALLOW_PRIVATE_NETWORK: "true" # webhooks para a Evolution na rede interna
+  # E-mail (convites de agente e redefinicao de senha). Preencha na Coolify.
+  MAILER_SENDER_EMAIL: ${MAILER_SENDER_EMAIL:-}
+  SMTP_ADDRESS: ${SMTP_ADDRESS:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_AUTHENTICATION: ${SMTP_AUTHENTICATION:-login}
+  SMTP_ENABLE_STARTTLS_AUTO: ${SMTP_ENABLE_STARTTLS_AUTO:-true}
 
 services:
   rails:

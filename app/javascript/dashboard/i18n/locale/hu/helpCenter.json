@@ -892,7 +892,7 @@
       "CONFIRM_BUTTON_LABEL": "Létrehozás",
       "NAME": {
         "LABEL": "Név",
-        "PLACEHOLDER": "User Guide | Chatwoot",
+        "PLACEHOLDER": "User Guide | Sebs CRM",
         "MESSAGE": "Choose an name for your portal.",
         "ERROR": "Név kötelező"
       },
@@ -1026,7 +1026,7 @@
         "HEADER": "Integrációk",
         "DESCRIPTION": "Kapcsoljon össze olyan eszközöket, amelyekkel bővítheti a súgóközpont funkcióit.",
         "LIVE_CHAT": {
-          "TITLE": "Chatwoot élő csevegés",
+          "TITLE": "Sebs CRM élő csevegés",
           "DESCRIPTION": "Jelenítsen meg élő csevegőablakot a súgóközpontban, hogy a látogatók olvasás közben is kapcsolatba léphessenek Önnel.",
           "PLACEHOLDER": "Select live chat widget",
           "NONE_OPTION": "No widget"

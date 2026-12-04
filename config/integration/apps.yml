@@ -211,6 +211,63 @@ google_translate:
       },
     ]
   visible_properties: ['project_id']
+vialog:
+  id: vialog
+  logo: vialog.png
+  i18n_key: vialog
+  action: /vialog
+  hook_type: account
+  allow_multiple_hooks: false
+  settings_json_schema:
+    {
+      'type': 'object',
+      'properties': { 'url': { 'type': 'string' }, 'token': { 'type': 'string' } },
+      'required': ['url', 'token'],
+      'additionalProperties': false,
+    }
+  settings_form_schema:
+    [
+      {
+        'label': 'URL do ViaLog',
+        'type': 'text',
+        'name': 'url',
+        'validation': 'required',
+        'validationName': 'URL',
+      },
+      {
+        'label': 'Token da integração (gerado no ViaLog em Configurações > Integrações > CRM)',
+        'type': 'text',
+        'name': 'token',
+        'validation': 'required',
+        'validationName': 'Token',
+      },
+    ]
+  visible_properties: ['url']
+evolution_history:
+  id: evolution_history
+  logo: evolution_history.png
+  i18n_key: evolution_history
+  action: /evolution_history
+  hook_type: account
+  allow_multiple_hooks: false
+  settings_json_schema:
+    {
+      'type': 'object',
+      'properties': { 'api_key': { 'type': 'string' } },
+      'required': ['api_key'],
+      'additionalProperties': false,
+    }
+  settings_form_schema:
+    [
+      {
+        'label': 'API key da Evolution (AUTHENTICATION_API_KEY ou token da instância)',
+        'type': 'text',
+        'name': 'api_key',
+        'validation': 'required',
+        'validationName': 'API key',
+      },
+    ]
+  visible_properties: []
 dyte:
   id: dyte
   logo: dyte.png
