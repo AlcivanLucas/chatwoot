@@ -31,6 +31,11 @@ class KanbanPipelinesAPI extends ApiClient {
   reorderStages(pipelineId, ids) {
     return axios.post(`${this.url}/${pipelineId}/stages/reorder`, { ids });
   }
+
+  // routes: [{ inbox_id, stage_id }] — substitui as caixas que alimentam o funil.
+  updateInboxRoutes(pipelineId, routes) {
+    return axios.put(`${this.url}/${pipelineId}/inbox_routes`, { routes });
+  }
 }
 
 class LeadsAPI extends ApiClient {
@@ -48,6 +53,31 @@ class LeadsAPI extends ApiClient {
       stage_id: stageId,
       position,
     });
+  }
+
+  // payload: { result: 'won' | 'lost', lost_reason, value }
+  close(id, payload) {
+    return axios.post(`${this.url}/${id}/close`, payload);
+  }
+
+  qualify(id) {
+    return axios.post(`${this.url}/${id}/qualify`);
+  }
+}
+
+class SdrAPI extends ApiClient {
+  constructor() {
+    super('sdr', { accountScoped: true });
+  }
+
+  // params: { pipeline_id, assignee: 'me' | 'unassigned' | 'all' | id }
+  queue(params) {
+    return axios.get(`${this.url}/queue`, { params });
+  }
+
+  // params: { pipeline_id, days: 1 | 7 | 30 }
+  metrics(params) {
+    return axios.get(`${this.url}/metrics`, { params });
   }
 }
 
@@ -72,6 +102,7 @@ class CustomersAPI extends ApiClient {
 export const kanbanPipelinesAPI = new KanbanPipelinesAPI();
 export const leadsAPI = new LeadsAPI();
 export const customersAPI = new CustomersAPI();
+export const sdrAPI = new SdrAPI();
 
 // Mensagem de erro da API para mostrar no modal/alerta.
 export const apiError = (error, fallback) =>

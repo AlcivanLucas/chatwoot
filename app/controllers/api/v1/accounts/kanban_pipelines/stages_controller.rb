@@ -41,10 +41,15 @@ class Api::V1::Accounts::KanbanPipelines::StagesController < Api::V1::Accounts::
   end
 
   def stage_params
-    params.require(:stage).permit(:name, :color, :kind)
+    permitted = params.require(:stage).permit(:name, :color, :kind, :qualification,
+                                              on_enter_actions: [:action_name, { action_params: [] }])
+    # Lista vazia não passa no permit de lista de objetos; vazia = etapa sem automações.
+    permitted[:on_enter_actions] ||= [] if params[:stage].key?(:on_enter_actions)
+    permitted
   end
 
   def stage_json(stage)
-    { id: stage.id, name: stage.name, color: stage.color, position: stage.position, kind: stage.kind }
+    { id: stage.id, name: stage.name, color: stage.color, position: stage.position, kind: stage.kind,
+      qualification: stage.qualification, on_enter_actions: stage.on_enter_actions }
   end
 end

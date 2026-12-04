@@ -1,13 +1,11 @@
 # D6: todos os usuários da conta veem, criam e movem leads (CRM compartilhado).
 class Api::V1::Accounts::LeadsController < Api::V1::Accounts::BaseController
-  before_action :fetch_lead, only: [:show, :update, :destroy, :move]
+  CLOSE_RESULTS = %w[won lost].freeze
+
+  before_action :fetch_lead, only: [:show, :update, :destroy, :move, :close, :qualify]
 
   def index
-    scope = Current.account.leads
-    scope = scope.where(contact_id: params[:contact_id]) if params[:contact_id].present?
-    scope = scope.where(customer_id: params[:customer_id]) if params[:customer_id].present?
-    scope = scope.where(conversation_id: find_conversation(params[:conversation_id]).id) if params[:conversation_id].present?
-    render json: { payload: LeadCardsBuilder.new(scope.order(created_at: :desc).limit(100)).perform }
+    render json: { payload: LeadCardsBuilder.new(filtered_leads.order(created_at: :desc).limit(100)).perform }
   end
 
   def show
@@ -41,7 +39,37 @@ class Api::V1::Accounts::LeadsController < Api::V1::Accounts::BaseController
     render_card
   end
 
+  # D63: { result: won|lost, lost_reason, value }. Perdido exige motivo (D64).
+  def close
+    result = params[:result].to_s
+    return render_error('Resultado inválido') unless CLOSE_RESULTS.include?(result)
+    return render_error('Informe o motivo da perda') if result == 'lost' && params[:lost_reason].blank?
+
+    @lead.close!(result, lost_reason: params[:lost_reason], value: params[:value])
+    render_card
+  rescue Lead::StageNotFound
+    render_error('O funil não tem etapa de Ganho/Perdido para fechar o lead')
+  end
+
+  # D68: passa o lead da fila do SDR para a primeira etapa aberta fora da qualificação.
+  def qualify
+    @lead.qualify!
+    render_card
+  rescue Lead::StageNotFound
+    render_error('O funil não tem etapa aberta fora da qualificação')
+  end
+
   private
+
+  def filtered_leads
+    scope = Current.account.leads.where(params.permit(:contact_id, :customer_id).to_h.compact_blank)
+    scope = scope.where(conversation_id: find_conversation(params[:conversation_id]).id) if params[:conversation_id].present?
+    params[:open].present? ? scope.open_stage : scope
+  end
+
+  def render_error(message)
+    render json: { error: message }, status: :unprocessable_entity
+  end
 
   def fetch_lead
     @lead = Current.account.leads.find(params[:id])

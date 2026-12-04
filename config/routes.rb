@@ -398,13 +398,20 @@ Rails.application.routes.draw do
           resources :kanban_pipelines, only: [:index, :create, :update, :destroy] do
             post :reorder, on: :collection
             get :board, on: :member
+            put :inbox_routes, on: :member
             resources :stages, only: [:create, :update, :destroy], controller: 'kanban_pipelines/stages' do
               post :reorder, on: :collection
             end
           end
           resources :leads, only: [:index, :show, :create, :update, :destroy] do
-            post :move, on: :member
+            member do
+              post :move
+              post :close
+              post :qualify
+            end
           end
+          get 'sdr/queue', to: 'sdr#queue'
+          get 'sdr/metrics', to: 'sdr#metrics'
           resources :customers, only: [:index, :show, :create, :update, :destroy] do
             member do
               post :contacts, action: :add_contact

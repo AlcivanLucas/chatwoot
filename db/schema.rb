@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_04_090000) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_04_090001) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1468,6 +1468,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_04_090000) do
     t.jsonb "settings", default: {}
   end
 
+  create_table "kanban_inbox_routes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "inbox_id", null: false
+    t.bigint "stage_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_kanban_inbox_routes_on_account_id"
+    t.index ["inbox_id"], name: "index_kanban_inbox_routes_on_inbox_id", unique: true
+    t.index ["stage_id"], name: "index_kanban_inbox_routes_on_stage_id"
+  end
+
   create_table "kanban_pipelines", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "name", null: false
@@ -1486,6 +1497,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_04_090000) do
     t.datetime "updated_at", null: false
     t.bigint "pipeline_id", null: false
     t.integer "kind", default: 0, null: false
+    t.boolean "qualification", default: false, null: false
+    t.jsonb "on_enter_actions", default: [], null: false
     t.index ["account_id"], name: "index_kanban_stages_on_account_id"
     t.index ["pipeline_id"], name: "index_kanban_stages_on_pipeline_id"
   end
@@ -1500,6 +1513,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_04_090000) do
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_labels_on_account_id"
     t.index ["title", "account_id"], name: "index_labels_on_title_and_account_id", unique: true
+  end
+
+  create_table "lead_events", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "lead_id", null: false
+    t.integer "kind", null: false
+    t.bigint "from_stage_id"
+    t.bigint "to_stage_id"
+    t.bigint "actor_id"
+    t.bigint "owner_id"
+    t.datetime "created_at", null: false
+    t.index ["account_id", "kind", "created_at"], name: "index_lead_events_on_account_id_and_kind_and_created_at"
+    t.index ["lead_id"], name: "index_lead_events_on_lead_id"
   end
 
   create_table "leads", force: :cascade do |t|
@@ -1518,6 +1544,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_04_090000) do
     t.datetime "closed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "lost_reason"
     t.index ["account_id"], name: "index_leads_on_account_id"
     t.index ["assignee_id"], name: "index_leads_on_assignee_id"
     t.index ["contact_id"], name: "index_leads_on_contact_id"
