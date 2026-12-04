@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota Sul Logística — Transporte de cargas</title>
+<meta name="description" content="Site de demonstração do chat do Sebs CRM.">
+
+<!--
+  CONFIGURAÇÃO DA DEMONSTRAÇÃO
+  Troque os valores abaixo para apresentar a outro cliente. Nada mais precisa mudar.
+  - crmUrl: endereço do Sebs CRM (sem barra no final).
+  - websiteToken: Configurações → Caixas de entrada → (caixa Website) → Configuração → token do script.
+  A cor do botão do chat vem da própria caixa de entrada no CRM (Configurações → Caixas → Widget).
+-->
+<script>
+  window.DEMO_CONFIG = {
+    nomeEmpresa: 'Rota Sul Logística',
+    slogan: 'Sua carga no destino, no prazo combinado.',
+    telefone: '(00) 0000-0000',
+    email: 'contato@rotasul.exemplo',
+    corPrimaria: '#0f766e',
+    corDestaque: '#f59e0b',
+    crmUrl: 'http://localhost:3000',
+    websiteToken: 'COLE_AQUI_O_TOKEN_DA_CAIXA',
+  };
+</script>
+
+<style>
+  :root {
+    --brand: #0f766e;
+    --accent: #f59e0b;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
+    background: #fff;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Aviso de configuração */
+  .setup-banner {
+    display: none;
+    background: #fef3c7;
+    color: #78350f;
+    padding: .75rem 1rem;
+    font-size: .9rem;
+    text-align: center;
+  }
+  .setup-banner.show { display: block; }
+  .setup-banner code { background: #fde68a; padding: .1rem .35rem; border-radius: .25rem; }
+
+  /* Cabeçalho */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
+  .logo { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+  .logo-mark {
+    width: 2.1rem; height: 2.1rem; border-radius: .6rem;
+    display: grid; place-items: center;
+    background: var(--brand); color: #fff;
+  }
+  .nav-links { display: flex; gap: 1.5rem; font-size: .95rem; }
+  .nav-links a { text-decoration: none; color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    border: 0; border-radius: .6rem; cursor: pointer;
+    padding: .75rem 1.25rem; font: inherit; font-weight: 600;
+    text-decoration: none; transition: transform .15s, filter .15s;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-accent { background: var(--accent); color: #1c1917; }
+  .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .5); }
+
+  /* Hero */
+  .hero {
+    color: #fff;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(255, 255, 255, .14), transparent 40%),
+      linear-gradient(135deg, var(--brand), #0b1f2a);
+    padding: 5.5rem 0 6rem;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+  .eyebrow {
+    display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    background: rgba(255, 255, 255, .14); padding: .3rem .7rem; border-radius: 999px;
+  }
+  .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.1; margin: 1rem 0; }
+  .hero p { font-size: 1.15rem; opacity: .9; max-width: 34rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .hero-card {
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 1rem; padding: 1.5rem;
+  }
+  .hero-card h3 { margin: 0 0 1rem; font-size: 1rem; }
+  .track { display: flex; flex-direction: column; gap: .9rem; }
+  .track-step { display: flex; gap: .75rem; align-items: center; font-size: .95rem; }
+  .dot { width: .8rem; height: .8rem; border-radius: 50%; background: var(--accent); flex: none; }
+  .dot.done { background: #34d399; }
+  .dot.wait { background: rgba(255, 255, 255, .35); }
+
+  /* Números */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: -3rem; }
+  .stat {
+    background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+    padding: 1.25rem; box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+  }
+  .stat strong { display: block; font-size: 1.8rem; color: var(--brand); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  section { padding: 5rem 0; }
+  .section-title { text-align: center; max-width: 40rem; margin: 0 auto 3rem; }
+  .section-title h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 .5rem; }
+  .section-title p { color: var(--muted); margin: 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .card { border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; background: #fff; }
+  .card-icon {
+    width: 2.75rem; height: 2.75rem; border-radius: .75rem; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--brand) 12%, white); color: var(--brand); margin-bottom: 1rem;
+  }
+  .card h3 { margin: 0 0 .4rem; }
+  .card p { margin: 0; color: var(--muted); }
+
+  .soft { background: var(--soft); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; counter-reset: step; }
+  .step { position: relative; padding-top: 3rem; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; top: 0; left: 0;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700;
+    background: var(--brand); color: #fff;
+  }
+  .step h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .step p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* Orçamento */
+  .quote-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+  .quote-grid h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 .75rem; }
+  .quote-grid > div > p { color: var(--muted); }
+  .checks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; }
+  .checks li { display: flex; gap: .6rem; align-items: center; }
+  .checks li::before { content: "✓"; color: var(--brand); font-weight: 700; }
+  form {
+    border: 1px solid var(--line); border-radius: 1rem; padding: 1.75rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: #fff;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+  }
+  label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 600; }
+  label.full, .form-actions { grid-column: 1 / -1; }
+  input, select, textarea {
+    font: inherit; font-weight: 400; padding: .7rem .8rem;
+    border: 1px solid #cbd5e1; border-radius: .55rem; background: #fff; color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: transparent; }
+  .form-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .form-note { color: var(--muted); font-size: .85rem; margin: 0; }
+  .form-ok {
+    grid-column: 1 / -1; display: none;
+    background: color-mix(in srgb, var(--brand) 10%, white); color: var(--brand);
+    border-radius: .6rem; padding: .8rem 1rem; font-weight: 600;
+  }
+  .form-ok.show { display: block; }
+
+  /* Rodapé */
+  footer { background: #0b1f2a; color: #cbd5e1; padding: 3rem 0 2rem; font-size: .95rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+  footer h4 { color: #fff; margin: 0 0 .75rem; }
+  footer p { margin: 0 0 .4rem; }
+  .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); margin-top: 2rem; padding-top: 1.25rem; font-size: .85rem; opacity: .75; }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hero-grid, .quote-grid, .footer-grid { grid-template-columns: 1fr; }
+    .stats, .steps { grid-template-columns: repeat(2, 1fr); }
+    .cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    form { grid-template-columns: 1fr; }
+    .stats, .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="setup-banner" id="setup-banner">
+  Demonstração sem chat: preencha <code>websiteToken</code> e <code>crmUrl</code> no bloco <code>DEMO_CONFIG</code> no topo deste arquivo.
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      </span>
+      <span data-config="nomeEmpresa">Rota Sul Logística</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#orcamento">Orçamento</a>
+    </nav>
+    <button class="btn btn-primary" type="button" data-open-chat>Fale conosco</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Transporte rodoviário de cargas</span>
+        <h1 data-config="slogan">Sua carga no destino, no prazo combinado.</h1>
+        <p>Frete fracionado e lotação para todo o Sul e Sudeste, com rastreio em tempo real e atendimento direto com um consultor.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#orcamento">Pedir orçamento</a>
+          <button class="btn btn-ghost" type="button" data-open-chat>Conversar agora</button>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <h3>Pedido #48213 — Curitiba → Campinas</h3>
+        <div class="track">
+          <div class="track-step"><span class="dot done"></span> Coleta realizada</div>
+          <div class="track-step"><span class="dot done"></span> Em trânsito — Registro/SP</div>
+          <div class="track-step"><span class="dot"></span> Saiu para entrega</div>
+          <div class="track-step"><span class="dot wait"></span> Entregue</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stats">
+    <div class="stat"><strong>98%</strong><span>entregas no prazo</span></div>
+    <div class="stat"><strong>+1.200</strong><span>clientes atendidos</span></div>
+    <div class="stat"><strong>24h</strong><span>para responder um orçamento</span></div>
+    <div class="stat"><strong>7 estados</strong><span>com cobertura própria</span></div>
+  </div>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Serviços</h2>
+        <p>Escolha a modalidade certa para a sua operação.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg></div>
+          <h3>Frete fracionado</h3>
+          <p>Envie poucos volumes pagando só pelo espaço que usar.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+          <h3>Carga fechada</h3>
+          <p>Caminhão dedicado, sem paradas, para volumes grandes.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <h3>Rastreio em tempo real</h3>
+          <p>Acompanhe cada etapa da entrega e receba avisos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="soft">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Como funciona</h2>
+        <p>Do primeiro contato à entrega, um consultor acompanha a sua carga.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Fale com a gente</h3><p>Pelo chat ou pelo formulário de orçamento.</p></div>
+        <div class="step"><h3>Receba a proposta</h3><p>Preço e prazo em até 24 horas.</p></div>
+        <div class="step"><h3>Agende a coleta</h3><p>Buscamos a carga no seu endereço.</p></div>
+        <div class="step"><h3>Acompanhe</h3><p>Rastreio e aviso de entrega.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="orcamento">
+    <div class="wrap quote-grid">
+      <div>
+        <h2>Peça seu orçamento</h2>
+        <p>Preencha os dados e um consultor continua o atendimento pelo chat, já sabendo o que você precisa.</p>
+        <ul class="checks">
+          <li>Sem compromisso</li>
+          <li>Resposta em até 24 horas</li>
+          <li>Atendimento por um consultor dedicado</li>
+        </ul>
+      </div>
+      <form id="quote-form" novalidate>
+        <label>Nome
+          <input name="name" autocomplete="name" required>
+        </label>
+        <label>E-mail
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Telefone (WhatsApp)
+          <input name="phone" type="tel" autocomplete="tel" placeholder="(11) 91234-5678">
+        </label>
+        <label>Empresa
+          <input name="company" autocomplete="organization">
+        </label>
+        <label>Origem
+          <input name="origin" placeholder="Cidade/UF" required>
+        </label>
+        <label>Destino
+          <input name="destination" placeholder="Cidade/UF" required>
+        </label>
+        <label class="full">Tipo de carga
+          <select name="cargo">
+            <option>Frete fracionado</option>
+            <option>Carga fechada</option>
+            <option>Mudança comercial</option>
+            <option>Outro</option>
+          </select>
+        </label>
+        <p class="form-ok" id="form-ok" role="status">Recebemos seus dados! Continue no chat que abriu no canto da tela.</p>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Enviar e abrir o chat</button>
+          <p class="form-note">Seus dados vão direto para o nosso CRM.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4 data-config="nomeEmpresa">Rota Sul Logística</h4>
+        <p>Empresa fictícia criada para demonstração do Sebs CRM.</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p data-config="telefone">(00) 0000-0000</p>
+        <p data-config="email">contato@rotasul.exemplo</p>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <p>Seg a sex, 8h às 18h</p>
+        <p><a href="#" data-open-chat>Abrir o chat</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> <span data-config="nomeEmpresa">Rota Sul Logística</span> — site de demonstração.</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var config = window.DEMO_CONFIG;
+    // Permite trocar a caixa sem editar o arquivo: index.html?token=XXX&crm=https://crm.cliente.com
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('token')) config.websiteToken = params.get('token');
+    if (params.get('crm')) config.crmUrl = params.get('crm').replace(/\/$/, '');
+    var root = document.documentElement;
+    root.style.setProperty('--brand', config.corPrimaria);
+    root.style.setProperty('--accent', config.corDestaque);
+    document.title = config.nomeEmpresa + ' — Transporte de cargas';
+    document.querySelectorAll('[data-config]').forEach(function (el) {
+      var value = config[el.getAttribute('data-config')];
+      if (value) el.textContent = value;
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var tokenMissing = !config.websiteToken || config.websiteToken.indexOf('COLE_AQUI') === 0;
+    if (tokenMissing) {
+      document.getElementById('setup-banner').classList.add('show');
+      return;
+    }
+
+    // Widget do chat web (caixa de entrada "Website" do Sebs CRM).
+    window.chatwootSettings = {
+      locale: 'pt_BR',
+      position: 'right',
+      type: 'standard',
+      launcherTitle: 'Fale conosco',
+    };
+    var script = document.createElement('script');
+    script.src = config.crmUrl + '/packs/js/sdk.js';
+    script.async = true;
+    script.onload = function () {
+      window.chatwootSDK.run({ websiteToken: config.websiteToken, baseUrl: config.crmUrl });
+    };
+    document.head.appendChild(script);
+  })();
+
+  function openChat() {
+    if (window.$chatwoot) {
+      window.$chatwoot.toggle('open');
+    } else {
+      document.getElementById('setup-banner').classList.add('show');
+    }
+  }
+
+  document.querySelectorAll('[data-open-chat]').forEach(function (el) {
+    el.addEventListener('click', function (event) {
+      event.preventDefault();
+      openChat();
+    });
+  });
+
+  // O CRM só aceita telefone no formato internacional (+5511912345678).
+  function toE164(raw) {
+    var digits = (raw || '').replace(/\D/g, '');
+    if (!digits) return '';
+    var phone = raw.trim().charAt(0) === '+' ? '+' + digits : '+55' + digits;
+    return /^\+[1-9]\d{9,14}$/.test(phone) ? phone : '';
+  }
+
+  document.getElementById('quote-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var form = event.target;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    var data = Object.fromEntries(new FormData(form));
+    if (window.$chatwoot) {
+      // Identifica o visitante: o contato no CRM ganha nome, e-mail e telefone.
+      var user = { name: data.name, email: data.email };
+      var phone = toE164(data.phone);
+      if (phone) user.phone_number = phone;
+      if (data.company) user.company_name = data.company;
+      window.$chatwoot.setUser(data.email, user);
+      // Atributos personalizados aparecem no painel do contato no CRM.
+      window.$chatwoot.setCustomAttributes({
+        origem_carga: data.origin,
+        destino_carga: data.destination,
+        tipo_carga: data.cargo,
+      });
+    }
+    document.getElementById('form-ok').classList.add('show');
+    openChat();
+  });
+</script>
+</body>
+</html>

@@ -21,18 +21,35 @@ class LeadCardsBuilder
   private
 
   def card(lead)
-    conversation = lead.conversation
+    lead_fields(lead).merge(relation_fields(lead))
+  end
+
+  def lead_fields(lead)
     {
       id: lead.id, title: lead.title, value: lead.value&.to_s, priority: lead.priority, due_on: lead.due_on,
-      position: lead.position, created_at: lead.created_at.to_i,
+      position: lead.position, created_at: lead.created_at.to_i, closed_at: lead.closed_at&.to_i, lost_reason: lead.lost_reason,
+      labels: lead.labels.map(&:name), pipeline_id: lead.pipeline_id, stage_id: lead.stage_id
+    }
+  end
+
+  def relation_fields(lead)
+    conversation = lead.conversation
+    {
       last_activity_at: (conversation&.last_activity_at || lead.updated_at).to_i,
-      labels: lead.labels.map(&:name), unread: @unread[lead.conversation_id].to_i,
-      pipeline_id: lead.pipeline_id, stage_id: lead.stage_id,
-      contact: contact_json(lead.contact), customer: lead.customer && { id: lead.customer.id, name: lead.customer.name },
+      unread: @unread[lead.conversation_id].to_i,
+      contact: contact_json(lead.contact), customer: customer_json(lead.customer),
       conversation_id: conversation&.display_id,
       inbox: inbox_json(conversation&.inbox || @fallback_inboxes[lead.contact_id]),
-      assignee: lead.assignee && { id: lead.assignee.id, name: lead.assignee.name, thumbnail: lead.assignee.avatar_url }
+      assignee: assignee_json(lead.assignee)
     }
+  end
+
+  def customer_json(customer)
+    customer && { id: customer.id, name: customer.name }
+  end
+
+  def assignee_json(assignee)
+    assignee && { id: assignee.id, name: assignee.name, thumbnail: assignee.avatar_url }
   end
 
   def contact_json(contact)

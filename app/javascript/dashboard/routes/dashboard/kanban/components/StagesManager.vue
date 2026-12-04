@@ -5,6 +5,8 @@ import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
+import StageAutomations from './StageAutomations.vue';
 import { kanbanPipelinesAPI, apiError } from 'dashboard/api/kanban';
 
 // Gerencia as etapas de um funil. Cada alteração vai direto para a API e
@@ -17,6 +19,7 @@ const emit = defineEmits(['changed']);
 
 const { t } = useI18n();
 const dialogRef = ref(null);
+const automationsRef = ref(null);
 const error = ref('');
 const busy = ref(false);
 
@@ -85,16 +88,19 @@ defineExpose({ open: () => dialogRef.value.open() });
   >
     <div class="flex flex-col gap-2" :class="{ 'opacity-60': busy }">
       <div
-        class="hidden sm:grid grid-cols-[2rem_1fr_9rem_6rem] gap-2 text-xs text-n-slate-11"
+        class="hidden sm:grid grid-cols-[2rem_1fr_9rem_3.5rem_8rem] gap-2 text-xs text-n-slate-11"
       >
         <span>{{ t('KANBAN.STAGES.COLOR') }}</span>
         <span>{{ t('KANBAN.STAGES.NAME') }}</span>
         <span>{{ t('KANBAN.STAGES.KIND') }}</span>
+        <span :title="t('KANBAN.STAGES.QUALIFICATION_HINT')">
+          {{ t('KANBAN.STAGES.QUALIFICATION') }}
+        </span>
       </div>
       <div
         v-for="(stage, index) in stages"
         :key="stage.id"
-        class="grid grid-cols-[2rem_1fr] sm:grid-cols-[2rem_1fr_9rem_6rem] items-center gap-2"
+        class="grid grid-cols-[2rem_1fr] sm:grid-cols-[2rem_1fr_9rem_3.5rem_8rem] items-center gap-2"
       >
         <input
           type="color"
@@ -117,7 +123,33 @@ defineExpose({ open: () => dialogRef.value.open() });
           class="col-start-2 sm:col-start-auto !w-full [&_select]:w-full"
           @update:model-value="update(stage, { kind: $event })"
         />
+        <label
+          class="flex items-center col-start-2 gap-2 mb-0 text-xs sm:col-start-auto sm:justify-center text-n-slate-11"
+          :title="t('KANBAN.STAGES.QUALIFICATION_HINT')"
+        >
+          <Checkbox
+            :model-value="stage.qualification"
+            :disabled="busy || stage.kind !== 'open'"
+            @update:model-value="update(stage, { qualification: $event })"
+          />
+          <span class="sm:hidden">{{ t('KANBAN.STAGES.QUALIFICATION') }}</span>
+        </label>
         <div class="flex items-center col-start-2 gap-1 sm:col-start-auto">
+          <Button
+            type="button"
+            variant="ghost"
+            :color="stage.on_enter_actions?.length ? 'amber' : 'slate'"
+            size="sm"
+            icon="i-lucide-zap"
+            :label="
+              stage.on_enter_actions?.length
+                ? String(stage.on_enter_actions.length)
+                : ''
+            "
+            :title="t('KANBAN.AUTOMATIONS.OPEN')"
+            :disabled="busy"
+            @click="automationsRef.open(pipelineId, stage)"
+          />
           <Button
             type="button"
             variant="ghost"
@@ -163,5 +195,6 @@ defineExpose({ open: () => dialogRef.value.open() });
         />
       </div>
     </div>
+    <StageAutomations ref="automationsRef" @saved="emit('changed')" />
   </Dialog>
 </template>

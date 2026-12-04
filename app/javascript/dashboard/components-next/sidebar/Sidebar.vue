@@ -630,6 +630,12 @@ const menuItems = computed(() => {
           to: accountScopedRoute('kanban_overview'),
           activeOn: ['kanban_overview'],
         },
+        {
+          name: 'Kanban SDR',
+          label: t('SDR.TITLE'),
+          to: accountScopedRoute('kanban_sdr'),
+          activeOn: ['kanban_sdr'],
+        },
         ...kanbanPipelines.value.map(pipeline => ({
           name: `kanban-pipeline-${pipeline.id}`,
           label: pipeline.name,

@@ -13,6 +13,7 @@ import Select from 'dashboard/components-next/select/Select.vue';
 import LeadCard from '../components/LeadCard.vue';
 import LeadModal from '../components/LeadModal.vue';
 import StagesManager from '../components/StagesManager.vue';
+import PipelineInboxes from '../components/PipelineInboxes.vue';
 import { kanbanPipelinesAPI, leadsAPI, apiError } from 'dashboard/api/kanban';
 import { money } from '../helpers';
 
@@ -33,6 +34,7 @@ const search = ref('');
 const filters = ref({ assignee_id: '', inbox_id: '', label: '' });
 const leadModal = ref(null);
 const stagesManager = ref(null);
+const pipelineInboxes = ref(null);
 
 const agentOptions = computed(() => [
   { value: '', label: t('KANBAN.FILTER_ALL_AGENTS') },
@@ -169,6 +171,15 @@ if (!agents.value.length) store.dispatch('agents/get');
         v-if="isAdmin && pipeline"
         variant="ghost"
         color="slate"
+        icon="i-lucide-inbox"
+        :title="t('KANBAN.INBOXES.OPEN')"
+        :aria-label="t('KANBAN.INBOXES.OPEN')"
+        @click="pipelineInboxes.open()"
+      />
+      <Button
+        v-if="isAdmin && pipeline"
+        variant="ghost"
+        color="slate"
         icon="i-lucide-settings"
         :title="t('KANBAN.MANAGE_STAGES')"
         :aria-label="t('KANBAN.MANAGE_STAGES')"
@@ -206,6 +217,20 @@ if (!agents.value.length) store.dispatch('agents/get');
             >
               {{ stage.name }}
             </h2>
+            <span
+              v-if="stage.qualification"
+              class="i-lucide-user-search size-3.5 text-n-blue-11"
+              :title="t('KANBAN.STAGES.QUALIFICATION_HINT')"
+            />
+            <span
+              v-if="stage.on_enter_actions?.length"
+              class="i-lucide-zap size-3.5 text-n-amber-11"
+              :title="
+                t('KANBAN.AUTOMATIONS.ACTIVE', {
+                  count: stage.on_enter_actions.length,
+                })
+              "
+            />
             <span
               v-if="stage.kind === 'won'"
               class="i-lucide-trophy size-3.5 text-n-teal-11"
@@ -265,6 +290,12 @@ if (!agents.value.length) store.dispatch('agents/get');
     </div>
 
     <LeadModal ref="leadModal" @saved="onLeadSaved" @deleted="onLeadSaved" />
+    <PipelineInboxes
+      v-if="pipeline"
+      ref="pipelineInboxes"
+      :pipeline-id="pipeline.id"
+      :stages="stages"
+    />
     <StagesManager
       v-if="pipeline"
       ref="stagesManager"

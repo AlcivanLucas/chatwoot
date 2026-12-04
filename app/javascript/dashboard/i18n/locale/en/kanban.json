@@ -48,7 +48,9 @@
       "MOVE_UP": "Move up",
       "MOVE_DOWN": "Move down",
       "CLOSE": "Close",
-      "ERROR": "Could not save the stage."
+      "ERROR": "Could not save the stage.",
+      "QUALIFICATION": "SDR",
+      "QUALIFICATION_HINT": "SDR queue: leads in this stage are waiting for qualification"
     },
     "LEAD_MODAL": {
       "NEW_TITLE": "New lead",
@@ -92,6 +94,62 @@
     "PANEL": {
       "TITLE": "Leads",
       "EMPTY": "No leads for this contact."
+    },
+    "AUTOMATIONS": {
+      "OPEN": "Automations",
+      "ACTIVE": "{count} automation(s) when a lead enters this stage",
+      "TITLE": "Automations: {stage}",
+      "DESCRIPTION": "Run when a lead enters this stage. Conversation actions are skipped for leads without a conversation.",
+      "EMPTY": "No automations in this stage.",
+      "ADD": "Add action",
+      "ACTION": "Action",
+      "SELECT": "Select",
+      "REQUIRED": "Fill in every action.",
+      "ERROR": "Could not save the automations.",
+      "MESSAGE_PLACEHOLDER": "Message text",
+      "DAYS_PLACEHOLDER": "Days from today",
+      "ROUND_ROBIN_HINT": "Takes turns among the team members who are members of the conversation inbox.",
+      "ACTIONS": {
+        "SEND_MESSAGE": "Send message to the contact",
+        "ADD_PRIVATE_NOTE": "Add private note",
+        "ASSIGN_AGENT": "Assign to agent",
+        "ASSIGN_TEAM": "Assign conversation to team",
+        "ROUND_ROBIN_TEAM": "Round robin within team",
+        "ADD_LABEL": "Add label",
+        "DUE_IN_DAYS": "Set due date in N days",
+        "SEND_WEBHOOK_EVENT": "Send webhook"
+      }
+    },
+    "INBOXES": {
+      "OPEN": "Channels",
+      "TITLE": "Channels of this pipeline",
+      "DESCRIPTION": "New conversations from the selected inboxes become leads in this pipeline, in the chosen stage. Each inbox feeds a single pipeline.",
+      "EMPTY": "No inboxes in this account.",
+      "IN_OTHER": "Currently in: {name}",
+      "ENTRY_STAGE": "Entry stage",
+      "FALLBACK": "Inboxes without a pipeline send their leads to the first pipeline.",
+      "ERROR": "Could not save the channels."
+    },
+    "CLOSE": {
+      "TITLE": "Close lead",
+      "DESCRIPTION": "How did \"{title}\" end?",
+      "WON": "Won",
+      "LOST": "Lost",
+      "REASON": "Loss reason",
+      "REASON_PLACEHOLDER": "Select the reason",
+      "REASON_REQUIRED": "Select the loss reason.",
+      "OTHER_PLACEHOLDER": "Describe the reason",
+      "KEEP_OPEN": "Keep lead open",
+      "CONFIRM": "Close lead",
+      "ERROR": "Could not close the lead.",
+      "REASONS": {
+        "PRICE": "Price",
+        "NO_RESPONSE": "No response",
+        "COMPETITOR": "Bought from a competitor",
+        "NO_INTEREST": "No interest",
+        "OUT_OF_PROFILE": "Out of profile",
+        "OTHER": "Other"
+      }
     }
   },
   "CUSTOMERS": {
@@ -133,5 +191,49 @@
     "COPY_FAILED": "Could not copy the link",
     "MORE": "Show more ({count})",
     "MESSAGE": "Hi! Track your shipment #{codigo}: {link}"
+  },
+  "SDR": {
+    "TITLE": "SDR",
+    "SUBTITLE": "Qualification queue and results",
+    "ALL_PIPELINES": "All pipelines",
+    "LOAD_ERROR": "Could not load the SDR data.",
+    "ACTION_ERROR": "Could not update the lead.",
+    "ASSIGNEE": {
+      "LABEL": "Owner",
+      "ME": "My leads",
+      "UNASSIGNED": "Unassigned",
+      "ALL": "Everyone"
+    },
+    "PERIOD": {
+      "LABEL": "Period",
+      "DAYS_1": "Today",
+      "DAYS_7": "7 days",
+      "DAYS_30": "30 days"
+    },
+    "METRICS": {
+      "RECEIVED": "Received",
+      "QUALIFIED": "Qualified",
+      "DISQUALIFIED": "Disqualified",
+      "RATE": "Qualification rate",
+      "FIRST_RESPONSE": "Avg. first response",
+      "IN_QUEUE": "In queue"
+    },
+    "QUEUE": {
+      "TITLE": "Queue ({count})",
+      "EMPTY": "No leads waiting for qualification.",
+      "WAITING": "Waiting for {time}",
+      "ANSWERED": "Answered",
+      "TAKE": "Take",
+      "TAKEN": "Lead assigned to you.",
+      "QUALIFY": "Qualify",
+      "QUALIFIED": "Lead qualified.",
+      "DISQUALIFY": "Disqualify",
+      "DISQUALIFIED": "Lead disqualified."
+    },
+    "AGENTS": {
+      "TITLE": "By agent",
+      "AGENT": "Agent",
+      "EMPTY": "No activity in the period."
+    }
   }
 }

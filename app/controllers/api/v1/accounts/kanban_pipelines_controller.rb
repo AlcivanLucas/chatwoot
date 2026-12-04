@@ -3,11 +3,11 @@ class Api::V1::Accounts::KanbanPipelinesController < Api::V1::Accounts::BaseCont
 
   # D6: todos veem; criar/editar/reordenar/apagar funil só administrador.
   before_action :require_admin, except: [:index, :board]
-  before_action :fetch_pipeline, only: [:update, :destroy, :board]
+  before_action :fetch_pipeline, only: [:update, :destroy, :board, :inbox_routes]
 
   def index
     KanbanPipeline.ensure_default!(Current.account)
-    pipelines = Current.account.kanban_pipelines.includes(:stages).to_a
+    pipelines = Current.account.kanban_pipelines.includes(stages: :inbox_routes).to_a
     counts = Current.account.leads.group(:pipeline_id).count
     values = Current.account.leads.group(:pipeline_id).sum(:value)
     payload = pipelines.map { |p| pipeline_json(p).merge(leads_count: counts[p.id].to_i, total_value: values[p.id].to_d.to_s) }
@@ -36,6 +36,13 @@ class Api::V1::Accounts::KanbanPipelinesController < Api::V1::Accounts::BaseCont
   def reorder
     Current.account.kanban_pipelines.reorder_by_ids!(params[:ids])
     head :ok
+  end
+
+  # D60: { routes: [{ inbox_id, stage_id }] } substitui as caixas que alimentam este funil.
+  def inbox_routes
+    routes = params.permit(routes: [:inbox_id, :stage_id]).fetch(:routes, [])
+    @pipeline.replace_inbox_routes!(routes)
+    render json: pipeline_json(@pipeline.reload)
   end
 
   def board
@@ -81,10 +88,13 @@ class Api::V1::Accounts::KanbanPipelinesController < Api::V1::Accounts::BaseCont
   end
 
   def pipeline_json(pipeline)
-    { id: pipeline.id, name: pipeline.name, position: pipeline.position, stages: pipeline.stages.map { |s| stage_json(s) } }
+    routes = pipeline.stages.flat_map(&:inbox_routes).map { |r| { inbox_id: r.inbox_id, stage_id: r.stage_id } }
+    { id: pipeline.id, name: pipeline.name, position: pipeline.position, stages: pipeline.stages.map { |s| stage_json(s) },
+      inbox_routes: routes }
   end
 
   def stage_json(stage)
-    { id: stage.id, name: stage.name, color: stage.color, position: stage.position, kind: stage.kind }
+    { id: stage.id, name: stage.name, color: stage.color, position: stage.position, kind: stage.kind,
+      qualification: stage.qualification, on_enter_actions: stage.on_enter_actions }
   end
 end

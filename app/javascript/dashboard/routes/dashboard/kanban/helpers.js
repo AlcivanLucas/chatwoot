@@ -23,3 +23,20 @@ export const dueStatus = (dueOn, now = new Date()) => {
   if (diff === 1) return { kind: 'tomorrow', label };
   return { kind: 'future', label };
 };
+
+// Duração compacta para a tela do SDR: "45 s", "12 min", "3 h 20 min", "2 d 4 h".
+export const formatDuration = seconds => {
+  if (seconds === null || seconds === undefined) return '—';
+  const total = Math.max(0, Math.round(seconds));
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  if (days) return hours ? `${days} d ${hours} h` : `${days} d`;
+  if (hours) return minutes ? `${hours} h ${minutes} min` : `${hours} h`;
+  if (minutes) return `${minutes} min`;
+  return `${total} s`;
+};
+
+// Segundos desde um instante unix (segundos).
+export const secondsSince = (unix, now = Date.now()) =>
+  unix ? Math.max(0, now / 1000 - unix) : null;
