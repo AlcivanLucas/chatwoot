@@ -30,6 +30,7 @@ class KanbanStage < ApplicationRecord
   belongs_to :pipeline, class_name: 'KanbanPipeline', inverse_of: :stages
   has_many :leads, foreign_key: :stage_id, dependent: :destroy, inverse_of: :stage
   has_many :inbox_routes, class_name: 'KanbanInboxRoute', foreign_key: :stage_id, dependent: :destroy, inverse_of: :stage
+  has_many :routing_rules, class_name: 'LeadRoutingRule', foreign_key: :stage_id, dependent: :delete_all, inverse_of: :stage
 
   enum :kind, { open: 0, won: 1, lost: 2 }, validate: true
 

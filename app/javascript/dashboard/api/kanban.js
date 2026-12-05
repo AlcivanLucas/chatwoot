@@ -99,7 +99,18 @@ class CustomersAPI extends ApiClient {
   }
 }
 
+class LeadRoutingRulesAPI extends ApiClient {
+  constructor() {
+    super('lead_routing_rules', { accountScoped: true });
+  }
+
+  reorder(ids) {
+    return axios.post(`${this.url}/reorder`, { ids });
+  }
+}
+
 export const kanbanPipelinesAPI = new KanbanPipelinesAPI();
+export const leadRoutingRulesAPI = new LeadRoutingRulesAPI();
 export const leadsAPI = new LeadsAPI();
 export const customersAPI = new CustomersAPI();
 export const sdrAPI = new SdrAPI();

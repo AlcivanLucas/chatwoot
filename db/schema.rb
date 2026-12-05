@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_04_090001) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_05_090000) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1526,6 +1526,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_04_090001) do
     t.datetime "created_at", null: false
     t.index ["account_id", "kind", "created_at"], name: "index_lead_events_on_account_id_and_kind_and_created_at"
     t.index ["lead_id"], name: "index_lead_events_on_lead_id"
+  end
+
+  create_table "lead_routing_rules", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "stage_id", null: false
+    t.bigint "inbox_id"
+    t.boolean "vialog_customer", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_lead_routing_rules_on_account_id"
+    t.index ["inbox_id"], name: "index_lead_routing_rules_on_inbox_id"
+    t.index ["stage_id"], name: "index_lead_routing_rules_on_stage_id"
   end
 
   create_table "leads", force: :cascade do |t|

@@ -150,6 +150,21 @@
         "OUT_OF_PROFILE": "Out of profile",
         "OTHER": "Other"
       }
+    },
+    "ROUTING": {
+      "TITLE": "ViaLog entry rules",
+      "DESCRIPTION": "Applied before each pipeline's inboxes: the first matching rule, top to bottom, sets the lead's entry stage. If none matches (or ViaLog does not answer), the pipeline inbox applies.",
+      "EMPTY": "No rules: leads follow each pipeline's inboxes.",
+      "IF_CONTACT": "If the contact",
+      "VIALOG_YES": "is a ViaLog customer",
+      "VIALOG_NO": "is not a ViaLog customer",
+      "FROM_INBOX": "and comes from",
+      "ANY_INBOX": "any inbox",
+      "SEND_TO": "enter at",
+      "ADD": "Add rule",
+      "MOVE_UP": "Move up",
+      "MOVE_DOWN": "Move down",
+      "DELETE_CONFIRM": "Delete this entry rule?"
     }
   },
   "CUSTOMERS": {

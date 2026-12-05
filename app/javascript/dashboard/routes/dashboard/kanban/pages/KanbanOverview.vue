@@ -8,6 +8,7 @@ import { useAlert } from 'dashboard/composables';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import LeadRoutingRules from '../components/LeadRoutingRules.vue';
 import { apiError } from 'dashboard/api/kanban';
 import { money } from '../helpers';
 
@@ -194,6 +195,7 @@ onMounted(() => store.dispatch('kanbanPipelines/get'));
         </article>
       </template>
     </Draggable>
+    <LeadRoutingRules v-if="isAdmin && list.length" :pipelines="list" />
     <Dialog
       ref="newDialogRef"
       :title="t('KANBAN.NEW_PIPELINE')"

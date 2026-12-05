@@ -18,6 +18,22 @@ class Integrations::Vialog::Client
     get('/api/integracoes/crm/encomendas', telefone: telefone, pagina: pagina)
   end
 
+  # O telefone é de um cliente cadastrado na transportadora? (regras de entrada de leads)
+  def cliente?(telefone)
+    get('/api/integracoes/crm/cliente', telefone: telefone)['cliente'] == true
+  end
+
+  # Telefone do contato; sem ele, o número do JID do WhatsApp. Grupos não têm.
+  def self.phone_for(contact)
+    return if contact.nil?
+    return contact.phone_number if contact.phone_number.present?
+
+    identifier = contact.identifier.to_s
+    return if identifier.end_with?('@g.us')
+
+    identifier.split('@').first if identifier.include?('@s.whatsapp.net')
+  end
+
   private
 
   def get(path, query = {})

@@ -403,6 +403,9 @@ Rails.application.routes.draw do
               post :reorder, on: :collection
             end
           end
+          resources :lead_routing_rules, only: [:index, :create, :update, :destroy] do
+            post :reorder, on: :collection
+          end
           resources :leads, only: [:index, :show, :create, :update, :destroy] do
             member do
               post :move

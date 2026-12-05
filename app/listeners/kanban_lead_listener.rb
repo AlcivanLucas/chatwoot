@@ -21,6 +21,9 @@ class KanbanLeadListener < BaseListener
   private
 
   def sync_lead(conversation)
+    # Com regras do ViaLog, a consulta HTTP vai para um job próprio.
+    return Leads::AutoCreateJob.perform_later(conversation.id) if LeadRoutingRule.exists?(account_id: conversation.account_id)
+
     Lead.sync_for_conversation(conversation)
   rescue StandardError => e
     ChatwootExceptionTracker.new(e, account: conversation&.account).capture_exception

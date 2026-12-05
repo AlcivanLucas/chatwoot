@@ -28,14 +28,7 @@ class Api::V1::Accounts::Integrations::VialogController < Api::V1::Accounts::Int
                                                             .perform.find_by!(display_id: params[:conversation_id])
   end
 
-  # Telefone do contato; sem ele, o número do JID do WhatsApp. Grupos não têm encomendas.
   def contact_phone
-    contact = conversation.contact
-    return contact.phone_number if contact.phone_number.present?
-
-    identifier = contact.identifier.to_s
-    return if identifier.end_with?('@g.us')
-
-    identifier.split('@').first if identifier.include?('@s.whatsapp.net')
+    Integrations::Vialog::Client.phone_for(conversation.contact)
   end
 end

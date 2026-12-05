@@ -150,6 +150,21 @@
         "OUT_OF_PROFILE": "Fora do perfil",
         "OTHER": "Outro"
       }
+    },
+    "ROUTING": {
+      "TITLE": "Regras de entrada com o ViaLog",
+      "DESCRIPTION": "Valem antes dos canais de cada funil: a primeira regra que combinar, de cima para baixo, define a etapa de entrada do lead. Se nenhuma combinar (ou o ViaLog não responder), vale o canal do funil.",
+      "EMPTY": "Nenhuma regra: os leads seguem os canais de cada funil.",
+      "IF_CONTACT": "Se o contato",
+      "VIALOG_YES": "for cliente no ViaLog",
+      "VIALOG_NO": "não for cliente no ViaLog",
+      "FROM_INBOX": "e vier de",
+      "ANY_INBOX": "qualquer canal",
+      "SEND_TO": "entrar em",
+      "ADD": "Adicionar regra",
+      "MOVE_UP": "Subir",
+      "MOVE_DOWN": "Descer",
+      "DELETE_CONFIRM": "Apagar esta regra de entrada?"
     }
   },
   "CUSTOMERS": {

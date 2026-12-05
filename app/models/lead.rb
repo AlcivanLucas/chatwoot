@@ -65,7 +65,8 @@ class Lead < ApplicationRecord
     contact = conversation.contact
     return if contact.nil? || contact.identifier.to_s.end_with?('@g.us')
 
-    stage = KanbanPipeline.entry_stage_for(conversation.inbox)
+    # Regra com o ViaLog primeiro (consulta HTTP fora do lock); senão, a rota do canal.
+    stage = LeadRoutingRule.stage_for(conversation) || KanbanPipeline.entry_stage_for(conversation.inbox)
     contact.with_lock do
       lead = where(contact_id: contact.id, pipeline_id: stage.pipeline_id).open_stage.order(created_at: :desc).first
       if lead.nil?
