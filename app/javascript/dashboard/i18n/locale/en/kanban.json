@@ -205,7 +205,15 @@
     "COPIED": "Link copied",
     "COPY_FAILED": "Could not copy the link",
     "MORE": "Show more ({count})",
-    "MESSAGE": "Hi! Track your shipment #{codigo}: {link}",
+    "MESSAGE": {
+      "INTRO": "As requested, here is the Pix payment link for your shipment:",
+      "VOLUMES": "📦 Quantity: {value}",
+      "ORIGIN": "📍 Origin: {value}",
+      "TRIP": "🚛 Trip: {value}",
+      "AMOUNT": "💰 Amount: {value}",
+      "LINK": "🔗 Payment link:",
+      "THANKS": "Thank you for your trust! We are at your disposal. 💙"
+    },
     "EDIT": {
       "BUTTON": "Edit",
       "TITLE": "Edit shipment #{codigo}",
@@ -263,6 +271,7 @@
       "ATTACHMENTS": "Attachments",
       "ATTACHMENT": "Attachment {number}",
       "ADD_ATTACHMENT": "Add file",
+      "DROP_HINT": "Drag files here, paste an image (Ctrl+V) or click to choose",
       "ATTACHMENT_LIMIT": "Up to 5 files, 10 MB each.",
       "HISTORY": "History",
       "HISTORY_FORBIDDEN": "Your ViaLog user cannot view the history.",

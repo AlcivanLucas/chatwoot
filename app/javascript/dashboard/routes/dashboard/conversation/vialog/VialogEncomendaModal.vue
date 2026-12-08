@@ -2,6 +2,8 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
+import { emitter } from 'shared/helpers/mitt';
+import { BUS_EVENTS } from 'shared/constants/busEvents';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import VialogAPI from 'dashboard/api/integrations/vialog';
@@ -243,11 +245,15 @@ const blockEnter = event => {
 };
 
 onMounted(() => {
+  // Desliga o colar/arrastar da caixa de resposta enquanto o modal está aberto,
+  // senão o arquivo iria também para a conversa do cliente.
+  emitter.emit(BUS_EVENTS.NEW_CONVERSATION_MODAL, true);
   dialog.value.open();
   load();
 });
 
 onUnmounted(() => {
+  emitter.emit(BUS_EVENTS.NEW_CONVERSATION_MODAL, false);
   closed = true;
   stopPolling();
 });
@@ -366,6 +372,7 @@ onUnmounted(() => {
             v-model:form="form"
             v-model:files="files"
             :error="errors.anexos"
+            :disabled="!canSave"
           />
         </fieldset>
 

@@ -8,6 +8,7 @@ import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import Button from 'dashboard/components-next/button/Button.vue';
 import VialogAPI from 'dashboard/api/integrations/vialog';
 import VialogEncomendaModal from './VialogEncomendaModal.vue';
+import { paymentMessage } from './encomenda/message';
 
 // Seção "Encomendas" do painel da conversa. Só é montada quando o app ViaLog
 // está ativo na conta (ver ContactPanel.vue).
@@ -58,14 +59,11 @@ const load = async (page = 1) => {
   }
 };
 
-const message = encomenda =>
-  t('VIALOG.MESSAGE', {
-    codigo: encomenda.codigo,
-    link: encomenda.linkRastreio,
-  });
-
 const insertLink = encomenda =>
-  emitter.emit(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, message(encomenda));
+  emitter.emit(
+    BUS_EVENTS.INSERT_INTO_RICH_EDITOR,
+    paymentMessage(encomenda, t)
+  );
 
 const copyLink = async encomenda => {
   try {

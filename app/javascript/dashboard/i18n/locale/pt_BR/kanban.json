@@ -205,7 +205,15 @@
     "COPIED": "Link copiado",
     "COPY_FAILED": "Não foi possível copiar o link",
     "MORE": "Ver mais ({count})",
-    "MESSAGE": "Olá! Acompanhe sua encomenda #{codigo}: {link}",
+    "MESSAGE": {
+      "INTRO": "Conforme solicitado, segue o link de pagamento via Pix referente à sua encomenda:",
+      "VOLUMES": "📦 Quantidade: {value}",
+      "ORIGIN": "📍 Origem: {value}",
+      "TRIP": "🚛 Viagem: {value}",
+      "AMOUNT": "💰 Valor: {value}",
+      "LINK": "🔗 Link de pagamento:",
+      "THANKS": "Agradecemos pela confiança e preferência! Estamos à disposição. 💙"
+    },
     "EDIT": {
       "BUTTON": "Editar",
       "TITLE": "Editar encomenda #{codigo}",
@@ -263,6 +271,7 @@
       "ATTACHMENTS": "Anexos",
       "ATTACHMENT": "Anexo {number}",
       "ADD_ATTACHMENT": "Adicionar arquivo",
+      "DROP_HINT": "Arraste arquivos para cá, cole uma imagem (Ctrl+V) ou clique para escolher",
       "ATTACHMENT_LIMIT": "Até 5 arquivos, 10 MB cada.",
       "HISTORY": "Histórico",
       "HISTORY_FORBIDDEN": "Seu usuário do ViaLog não tem permissão para ver o histórico.",
