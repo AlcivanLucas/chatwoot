@@ -7,6 +7,7 @@ import { BUS_EVENTS } from 'shared/constants/busEvents';
 import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import Button from 'dashboard/components-next/button/Button.vue';
 import VialogAPI from 'dashboard/api/integrations/vialog';
+import VialogEncomendaModal from './VialogEncomendaModal.vue';
 
 // Seção "Encomendas" do painel da conversa. Só é montada quando o app ViaLog
 // está ativo na conta (ver ContactPanel.vue).
@@ -20,6 +21,7 @@ const total = ref(0);
 const pagina = ref(1);
 const loading = ref(false);
 const error = ref('');
+const editing = ref(null);
 
 const STATUS_CLASS = {
   ENTREGUE: 'bg-n-teal-3 text-n-teal-11',
@@ -76,7 +78,10 @@ const copyLink = async encomenda => {
 
 watch(
   () => props.conversationId,
-  () => load(1),
+  () => {
+    editing.value = null;
+    load(1);
+  },
   { immediate: true }
 );
 </script>
@@ -118,6 +123,14 @@ watch(
       <div class="flex flex-wrap gap-1.5 pt-1">
         <Button
           xs
+          slate
+          faded
+          icon="i-lucide-pencil"
+          :label="t('VIALOG.EDIT.BUTTON')"
+          @click="editing = encomenda.codigo"
+        />
+        <Button
+          xs
           icon="i-lucide-send"
           :label="t('VIALOG.INSERT')"
           @click="insertLink(encomenda)"
@@ -149,6 +162,14 @@ watch(
       :is-loading="loading"
       :label="t('VIALOG.MORE', { count: total - itens.length })"
       @click="load(pagina + 1)"
+    />
+
+    <VialogEncomendaModal
+      v-if="editing"
+      :conversation-id="conversationId"
+      :codigo="editing"
+      @close="editing = null"
+      @saved="load(1)"
     />
   </div>
 </template>

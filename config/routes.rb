@@ -522,6 +522,17 @@ Rails.application.routes.draw do
             resource :vialog, controller: 'vialog', only: [] do
               collection do
                 get :encomendas
+                get :vinculo
+                post :vinculo, action: :vincular
+                get :opcoes
+                get :viagens
+                get :clientes
+                get :ctes
+                get 'encomendas/:codigo', action: :show, constraints: { codigo: /\d+/ }
+                patch 'encomendas/:codigo', action: :update, constraints: { codigo: /\d+/ }
+                patch 'encomendas/:codigo/status', action: :update_status, constraints: { codigo: /\d+/ }
+                post 'encomendas/:codigo/anexos', action: :attach, constraints: { codigo: /\d+/ }
+                get 'encomendas/:codigo/historico', action: :history, constraints: { codigo: /\d+/ }
               end
             end
             resource :linear, controller: 'linear', only: [] do
