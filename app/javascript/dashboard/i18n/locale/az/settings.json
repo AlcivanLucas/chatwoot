@@ -37,7 +37,7 @@
       },
       "INTERFACE_SECTION": {
         "TITLE": "İnterfeys",
-        "NOTE": "Chatwoot panelinizin görünüşünü və hissini fərdiləşdirin.",
+        "NOTE": "Sebs CRM panelinizin görünüşünü və hissini fərdiləşdirin.",
         "FONT_SIZE": {
           "TITLE": "Şrift ölçüsü",
           "NOTE": "Panel boyunca mətn ölçüsünü üstünlüklərinizə uyğun tənzimləyin.",
@@ -709,11 +709,11 @@
     "NO_BILLING_USER": "Ödəniş hesabınız qurulur. Zəhmət olmasa səhifəni yeniləyin və yenidən cəhd edin.",
     "SHOPIFY": {
       "TITLE": "Billing through Shopify",
-      "DESCRIPTION": "Your Chatwoot subscription is billed and managed securely through Shopify.",
+      "DESCRIPTION": "Your Sebs CRM subscription is billed and managed securely through Shopify.",
       "UNAVAILABLE": "Shopify billing is unavailable right now. Please contact support if this continues.",
       "LOADING": "Checking your Shopify subscription...",
       "PLAN_TITLE": "Shopify subscription",
-      "PLAN_DESCRIPTION": "Choose or manage your Chatwoot plan securely in Shopify.",
+      "PLAN_DESCRIPTION": "Choose or manage your Sebs CRM plan securely in Shopify.",
       "CURRENT_PLAN": "Current plan",
       "SUBSCRIPTION_STATUS": "Status",
       "PRICE": "Price",
@@ -903,7 +903,7 @@
     }
   },
   "CREATE_ACCOUNT": {
-    "NO_ACCOUNT_WARNING": "Uh oh! Heç bir Chatwoot hesabı tapılmadı. Davam etmək üçün yeni hesab yaradın.",
+    "NO_ACCOUNT_WARNING": "Uh oh! Heç bir Sebs CRM hesabı tapılmadı. Davam etmək üçün yeni hesab yaradın.",
     "NEW_ACCOUNT": "Yeni Hesab",
     "SELECTOR_SUBTITLE": "Yeni hesab yaradın",
     "API": {

@@ -19,6 +19,9 @@ import EditAgent from './EditAgent.vue';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import AgentAPI from 'dashboard/api/agents';
+import { copyTextToClipboard } from 'shared/helpers/clipboard';
 
 const getters = useStoreGetters();
 const store = useStore();
@@ -88,6 +91,10 @@ const showEditAction = agent => {
   return currentUserId.value !== agent.id;
 };
 
+// Mesma regra do back-end (invite_link_error), para não exibir botão inútil.
+const showInviteAction = agent =>
+  showEditAction(agent) && (!agent.confirmed || agent.role !== 'administrator');
+
 const showDeleteAction = agent => {
   if (currentUserId.value === agent.id) {
     return false;
@@ -132,6 +139,35 @@ const openDeletePopup = agent => {
 
 const closeDeletePopup = () => {
   showDeletePopup.value = false;
+};
+
+// Link de convite/criação de senha para o admin copiar e enviar ao agente
+// (substitui o e-mail quando não há SMTP configurado).
+const inviteDialogRef = ref(null);
+const invite = ref({ url: '', hours: 6, name: '' });
+
+const openInviteLink = async (agent, { afterCreate = false } = {}) => {
+  try {
+    const { data } = await AgentAPI.inviteLink(agent.id, { afterCreate });
+    if (!data.url) return; // com SMTP o convite já foi por e-mail
+    invite.value = {
+      url: data.url,
+      hours: data.expires_in_hours,
+      name: agent.name,
+    };
+    inviteDialogRef.value?.open();
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('AGENT_MGMT.INVITE_LINK.ERROR'));
+  }
+};
+
+const copyInvite = async () => {
+  try {
+    await copyTextToClipboard(invite.value.url);
+    useAlert(t('AGENT_MGMT.INVITE_LINK.COPIED'));
+  } catch (e) {
+    useAlert(t('AGENT_MGMT.INVITE_LINK.COPY_FAILED'));
+  }
 };
 
 const deleteAgent = async id => {
@@ -280,6 +316,14 @@ usePageCommands(() => [
           </div>
           <div class="flex justify-end gap-3">
             <Button
+              v-if="showInviteAction(agent)"
+              v-tooltip.top="$t('AGENT_MGMT.INVITE_LINK.BUTTON_TEXT')"
+              icon="i-lucide-link"
+              slate
+              sm
+              @click="openInviteLink(agent)"
+            />
+            <Button
               v-if="showEditAction(agent)"
               v-tooltip.top="$t('AGENT_MGMT.EDIT.BUTTON_TEXT')"
               icon="i-woot-edit-pen"
@@ -303,7 +347,10 @@ usePageCommands(() => [
     </template>
 
     <woot-modal v-model:show="showAddPopup" :on-close="hideAddPopup">
-      <AddAgent @close="hideAddPopup" />
+      <AddAgent
+        @close="hideAddPopup"
+        @created="agent => openInviteLink(agent, { afterCreate: true })"
+      />
     </woot-modal>
 
     <woot-modal v-model:show="showEditPopup" :on-close="hideEditPopup">
@@ -319,6 +366,24 @@ usePageCommands(() => [
         @close="hideEditPopup"
       />
     </woot-modal>
+
+    <Dialog
+      ref="inviteDialogRef"
+      :title="$t('AGENT_MGMT.INVITE_LINK.TITLE', { name: invite.name })"
+      :description="
+        $t('AGENT_MGMT.INVITE_LINK.DESCRIPTION', { hours: invite.hours })
+      "
+      :confirm-button-label="$t('AGENT_MGMT.INVITE_LINK.COPY')"
+      :cancel-button-label="$t('AGENT_MGMT.INVITE_LINK.CLOSE')"
+      @confirm="copyInvite"
+    >
+      <input
+        :value="invite.url"
+        readonly
+        class="!mb-0 w-full text-sm"
+        @focus="$event.target.select()"
+      />
+    </Dialog>
 
     <woot-delete-modal
       v-model:show="showDeletePopup"

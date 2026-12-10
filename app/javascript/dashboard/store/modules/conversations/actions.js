@@ -199,7 +199,7 @@ const actions = {
         // A short backward page means the start is reached; `after` requests only prove it when empty.
         const hasReachedFirstMessage = data.after
           ? !payload.length
-          : payload.length < MESSAGES_PER_PAGE;
+          : payload.length < MESSAGES_PER_PAGE && !meta?.more_history;
         if (hasReachedFirstMessage) {
           commit(types.SET_ALL_MESSAGES_LOADED, data.conversationId);
         }

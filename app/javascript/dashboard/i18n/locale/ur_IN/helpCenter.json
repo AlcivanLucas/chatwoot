@@ -892,7 +892,7 @@
       "CONFIRM_BUTTON_LABEL": "بنائیں",
       "NAME": {
         "LABEL": "نام",
-        "PLACEHOLDER": "صارف گائیڈ | Chatwoot",
+        "PLACEHOLDER": "صارف گائیڈ | Sebs CRM",
         "MESSAGE": "اپنے پورٹل کے لیے ایک نام منتخب کریں۔.",
         "ERROR": "نام ضروری ہے"
       },
@@ -1026,7 +1026,7 @@
         "HEADER": "انضمام",
         "DESCRIPTION": "Connect tools that extend what your help center can do.",
         "LIVE_CHAT": {
-          "TITLE": "Live chat with Chatwoot",
+          "TITLE": "Live chat with Sebs CRM",
           "DESCRIPTION": "Show a live chat widget on your help center so visitors can reach you while they read.",
           "PLACEHOLDER": "لائیو چیٹ ویجیٹ منتخب کریں",
           "NONE_OPTION": "کوئی ویجیٹ نہیں"

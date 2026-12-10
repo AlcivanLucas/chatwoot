@@ -165,14 +165,14 @@
         "CUSTOM_EMAIL_DOMAIN_ENABLED": "Du kan modtage e-mails på dit brugerdefinerede domæne nu."
       }
     },
-    "UPDATE_CHATWOOT": "En opdatering {latestChatwootVersion} til Chatwoot er tilgængelig. Opdater venligst din instans.",
+    "UPDATE_CHATWOOT": "En opdatering {latestChatwootVersion} til Sebs CRM er tilgængelig. Opdater venligst din instans.",
     "LEARN_MORE": "Lær mere",
     "PAYMENT_PENDING": "Din kontobetaling er forfalden. Opdater venligst dine betalingsoplysninger for at undgå annullering af abonnement.",
     "PAYMENT_PENDING_AGENT": "Din kontobetaling er forfalden. Kontakt venligst din administrator for at løse den.",
     "INSTALLATION_PAYMENT_PENDING": "Your installation payment is past due. Please open billing to avoid subscription cancellation.",
     "INSTALLATION_PAYMENT_PENDING_MEMBER": "Your installation payment is past due. Please contact your installation owner or super admin to resolve it.",
-    "UPGRADE": "Upgrade to continue using Chatwoot",
-    "LIMITS_UPGRADE": "Your account has exceeded the usage limits, please upgrade your plan to continue using Chatwoot",
+    "UPGRADE": "Upgrade to continue using Sebs CRM",
+    "LIMITS_UPGRADE": "Your account has exceeded the usage limits, please upgrade your plan to continue using Sebs CRM",
     "OPEN_BILLING": "Open billing"
   },
   "FORMS": {

@@ -515,7 +515,7 @@ ko:
       description: "Chatwoot을 Slack과 통합하여 팀의 동기화를 유지합니다. 이 통합을 통해 새 대화에 대한 알림을 받고 Slack 인터페이스에서 직접 응답할 수 있습니다."
     webhooks:
       name: 'Webhooks'
-      description: 'Webhook 이벤트는 Chatwoot 계정의 활동에 대한 실시간 업데이트를 제공합니다. 원하는 이벤트를 구독하면 Chatwoot이 업데이트와 함께 HTTP 콜백을 전송합니다.'
+      description: 'Webhook 이벤트는 Sebs CRM 계정의 활동에 대한 실시간 업데이트를 제공합니다. 원하는 이벤트를 구독하면 Chatwoot이 업데이트와 함께 HTTP 콜백을 전송합니다.'
     dialogflow:
       name: 'Dialogflow'
       short_description: '에이전트에게 전달하기 전에 초기 문의를 처리할 챗봇을 구축합니다.'
@@ -636,7 +636,7 @@ ko:
         too_many: 'cannot contain more than %{limit} entries'
         duplicate: 'cannot repeat the same header name'
         invalid_name: '%{name} is not a valid header name'
-        reserved: '%{name} is managed by Chatwoot and cannot be set'
+        reserved: '%{name} is managed by Sebs CRM and cannot be set'
         invalid_value: 'value for %{name} must be fixed text up to 1 KiB, without placeholders or control characters'
       param_schema:
         invalid: 'must list parameters with known fields and plain values'
@@ -811,7 +811,7 @@ ko:
       default_locale: 'The default locale cannot be removed'
   installation:
     onboarding:
-      heading: 'Howdy, Welcome to Chatwoot 👋'
+      heading: 'Howdy, Welcome to Sebs CRM 👋'
       name: '이름'
       name_placeholder: '전체 이름을 입력합니다. 예: Taeyeon Kim'
       company: '회사명'
@@ -1144,7 +1144,7 @@ ko:
       pages:
         general: '일반'
         internal: 'Internal'
-        internal_description: 'Keys and switches used by Chatwoot Cloud'
+        internal_description: 'Keys and switches used by Sebs CRM Cloud'
       configure: '구성'
       enterprise_badge: 'EE'
       included: 'Included'
@@ -1154,13 +1154,13 @@ ko:
       description: 'Update your instance settings, access billing portal'
       configure_title: 'Configure Settings - %{config}'
       alert: 'Alert!'
-      unauthorized_changes: 'Unauthorized premium changes detected in Chatwoot. To keep using them, please upgrade your plan.'
+      unauthorized_changes: 'Unauthorized premium changes detected in Sebs CRM. To keep using them, please upgrade your plan.'
       contact_for_help: 'Contact for help:'
       agents_over_limit: 'You have %{count} agents. Please add more licenses to add more users.'
       current_plan: 'Current plan'
       refresh: '새로고침'
       refresh_succeeded: 'Instance status refreshed'
-      refresh_failed: 'Could not reach Chatwoot Hub. Try again later.'
+      refresh_failed: 'Could not reach Sebs CRM Hub. Try again later.'
       manage: 'Manage'
       installation_identifier: 'Installation Identifier'
       need_help: '도움이 필요하신가요?'

@@ -92,6 +92,13 @@ class Account < ApplicationRecord
   has_many :hooks, dependent: :destroy_async, class_name: 'Integrations::Hook'
   has_many :inboxes, dependent: :destroy_async
   has_many :labels, dependent: :destroy_async
+  has_many :kanban_pipelines, -> { order(:position, :id) }, dependent: :destroy_async, inverse_of: :account
+  has_many :kanban_stages, dependent: :destroy_async
+  has_many :customers, dependent: :destroy_async
+  has_many :leads, dependent: :destroy_async
+  has_many :lead_events, dependent: :destroy_async
+  has_many :kanban_inbox_routes, dependent: :destroy_async
+  has_many :lead_routing_rules, dependent: :delete_all
   has_many :line_channels, dependent: :destroy_async, class_name: '::Channel::Line'
   has_many :mentions, dependent: :destroy_async
   has_many :messages, dependent: :destroy_async

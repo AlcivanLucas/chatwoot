@@ -79,6 +79,7 @@ Rails.application.routes.draw do
           end
           resources :agents, only: [:index, :create, :update, :destroy] do
             post :bulk_create, on: :collection
+            post :invite_link, on: :member
           end
           namespace :captain do
             resource :preferences, only: [:show, :update]
@@ -394,6 +395,32 @@ Rails.application.routes.draw do
             end
           end
           resources :labels, only: [:index, :show, :create, :update, :destroy]
+          resources :kanban_pipelines, only: [:index, :create, :update, :destroy] do
+            post :reorder, on: :collection
+            get :board, on: :member
+            put :inbox_routes, on: :member
+            resources :stages, only: [:create, :update, :destroy], controller: 'kanban_pipelines/stages' do
+              post :reorder, on: :collection
+            end
+          end
+          resources :lead_routing_rules, only: [:index, :create, :update, :destroy] do
+            post :reorder, on: :collection
+          end
+          resources :leads, only: [:index, :show, :create, :update, :destroy] do
+            member do
+              post :move
+              post :close
+              post :qualify
+            end
+          end
+          get 'sdr/queue', to: 'sdr#queue'
+          get 'sdr/metrics', to: 'sdr#metrics'
+          resources :customers, only: [:index, :show, :create, :update, :destroy] do
+            member do
+              post :contacts, action: :add_contact
+              delete 'contacts/:contact_id', action: :remove_contact
+            end
+          end
 
           resources :notifications, only: [:index, :update, :destroy] do
             collection do
@@ -490,6 +517,22 @@ Rails.application.routes.draw do
                 post :auth
                 post :complete_install
                 get :orders
+              end
+            end
+            resource :vialog, controller: 'vialog', only: [] do
+              collection do
+                get :encomendas
+                get :vinculo
+                post :vinculo, action: :vincular
+                get :opcoes
+                get :viagens
+                get :clientes
+                get :ctes
+                get 'encomendas/:codigo', action: :show, constraints: { codigo: /\d+/ }
+                patch 'encomendas/:codigo', action: :update, constraints: { codigo: /\d+/ }
+                patch 'encomendas/:codigo/status', action: :update_status, constraints: { codigo: /\d+/ }
+                post 'encomendas/:codigo/anexos', action: :attach, constraints: { codigo: /\d+/ }
+                get 'encomendas/:codigo/historico', action: :history, constraints: { codigo: /\d+/ }
               end
             end
             resource :linear, controller: 'linear', only: [] do

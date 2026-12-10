@@ -7,7 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import { required, email } from '@vuelidate/validators';
 import Button from 'dashboard/components-next/button/Button.vue';
 
-const emit = defineEmits(['close']);
+const emit = defineEmits(['close', 'created']);
 
 const store = useStore();
 const { t } = useI18n();
@@ -77,9 +77,10 @@ const addAgent = async () => {
       payload.role = selectedRole.value.name;
     }
 
-    await store.dispatch('agents/create', payload);
+    const agent = await store.dispatch('agents/create', payload);
     useAlert(t('AGENT_MGMT.ADD.API.SUCCESS_MESSAGE'));
     emit('close');
+    if (agent?.id) emit('created', agent);
   } catch (error) {
     const {
       response: {

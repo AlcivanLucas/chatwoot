@@ -254,6 +254,7 @@ const getFolderUnreadCount = useMapGetter(
   'conversationUnreadCounts/getFolderUnreadCount'
 );
 const teams = useMapGetter('teams/getMyTeams');
+const kanbanPipelines = useMapGetter('kanbanPipelines/getPipelines');
 const contactCustomViews = useMapGetter('customViews/getContactCustomViews');
 const conversationCustomViews = useMapGetter(
   'customViews/getConversationCustomViews'
@@ -270,6 +271,7 @@ onMounted(() => {
   store.dispatch('attributes/get');
   store.dispatch('customViews/get', 'conversation');
   store.dispatch('customViews/get', 'contact');
+  store.dispatch('kanbanPipelines/get');
 });
 
 watch([accountId, hasConversationUnreadCounts], fetchConversationUnreadCounts, {
@@ -618,6 +620,32 @@ const menuItems = computed(() => {
         ]
       : []),
     {
+      name: 'Kanban',
+      label: t('SIDEBAR.KANBAN'),
+      icon: 'i-lucide-kanban',
+      children: [
+        {
+          name: 'Kanban Overview',
+          label: t('KANBAN.OVERVIEW'),
+          to: accountScopedRoute('kanban_overview'),
+          activeOn: ['kanban_overview'],
+        },
+        {
+          name: 'Kanban SDR',
+          label: t('SDR.TITLE'),
+          to: accountScopedRoute('kanban_sdr'),
+          activeOn: ['kanban_sdr'],
+        },
+        ...kanbanPipelines.value.map(pipeline => ({
+          name: `kanban-pipeline-${pipeline.id}`,
+          label: pipeline.name,
+          to: accountScopedRoute('kanban_pipeline', {
+            pipelineId: pipeline.id,
+          }),
+        })),
+      ],
+    },
+    {
       name: 'Contacts',
       label: t('SIDEBAR.CONTACTS'),
       icon: 'i-lucide-contact',
@@ -637,6 +665,12 @@ const menuItems = computed(() => {
           label: t('SIDEBAR.ACTIVE'),
           to: accountScopedRoute('contacts_dashboard_active'),
           activeOn: ['contacts_dashboard_active'],
+        },
+        {
+          name: 'Customers',
+          label: t('CUSTOMERS.TITLE'),
+          to: accountScopedRoute('customers_index'),
+          activeOn: ['customers_index', 'customers_show'],
         },
         {
           name: 'Segments',

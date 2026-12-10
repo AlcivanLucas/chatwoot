@@ -512,10 +512,10 @@ he:
     slack:
       name: 'Slack'
       short_description: 'קבל התראות וענה על שיחות ישירות ב-Slack.'
-      description: "שלב את Chatwoot עם Slack כדי לשמור על הצוות שלך מסונכרן. אינטגרציה זו מאפשרת לך לקבל התראות על שיחות חדשות ולענות עליהן ישירות בממשק של Slack."
+      description: "שלב את Sebs CRM עם Slack כדי לשמור על הצוות שלך מסונכרן. אינטגרציה זו מאפשרת לך לקבל התראות על שיחות חדשות ולענות עליהן ישירות בממשק של Slack."
     webhooks:
       name: 'Webhooks'
-      description: 'אירועי Webhook מספקים עדכונים בזמן אמת על פעילויות בחשבון Chatwoot שלך. אתה יכול להירשם לאירועים המועדפים עליך, ו-Chatwoot ישלח לך קריאות חזרה של HTTP עם העדכונים.'
+      description: 'אירועי Webhook מספקים עדכונים בזמן אמת על פעילויות בחשבון Sebs CRM שלך. אתה יכול להירשם לאירועים המועדפים עליך, ו-Chatwoot ישלח לך קריאות חזרה של HTTP עם העדכונים.'
     dialogflow:
       name: 'Dialogflow'
       short_description: 'בנה צאטבוטים לטיפול בשאלות ראשוניות לפני העברה לסוכנים.'
@@ -636,7 +636,7 @@ he:
         too_many: 'cannot contain more than %{limit} entries'
         duplicate: 'cannot repeat the same header name'
         invalid_name: '%{name} is not a valid header name'
-        reserved: '%{name} is managed by Chatwoot and cannot be set'
+        reserved: '%{name} is managed by Sebs CRM and cannot be set'
         invalid_value: 'value for %{name} must be fixed text up to 1 KiB, without placeholders or control characters'
       param_schema:
         invalid: 'must list parameters with known fields and plain values'
@@ -821,7 +821,7 @@ he:
       default_locale: 'The default locale cannot be removed'
   installation:
     onboarding:
-      heading: 'Howdy, Welcome to Chatwoot 👋'
+      heading: 'Howdy, Welcome to Sebs CRM 👋'
       name: 'שם'
       name_placeholder: 'הזן את שמך המלא. למשל: ברוס וויין'
       company: 'שם החברה'
@@ -1158,7 +1158,7 @@ he:
       pages:
         general: 'כללי'
         internal: 'Internal'
-        internal_description: 'Keys and switches used by Chatwoot Cloud'
+        internal_description: 'Keys and switches used by Sebs CRM Cloud'
       configure: 'הגדר'
       enterprise_badge: 'EE'
       included: 'Included'
@@ -1168,13 +1168,13 @@ he:
       description: 'Update your instance settings, access billing portal'
       configure_title: 'Configure Settings - %{config}'
       alert: 'Alert!'
-      unauthorized_changes: 'Unauthorized premium changes detected in Chatwoot. To keep using them, please upgrade your plan.'
+      unauthorized_changes: 'Unauthorized premium changes detected in Sebs CRM. To keep using them, please upgrade your plan.'
       contact_for_help: 'Contact for help:'
       agents_over_limit: 'You have %{count} agents. Please add more licenses to add more users.'
       current_plan: 'Current plan'
       refresh: 'רענן'
       refresh_succeeded: 'Instance status refreshed'
-      refresh_failed: 'Could not reach Chatwoot Hub. Try again later.'
+      refresh_failed: 'Could not reach Sebs CRM Hub. Try again later.'
       manage: 'Manage'
       installation_identifier: 'Installation Identifier'
       need_help: 'זקוק לעזרה?'

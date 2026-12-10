@@ -67,7 +67,7 @@
       },
       "HELP_TEXT": {
         "TITLE": "Kako koristiti Shopify integraciju?",
-        "BODY": "Ovom je integracijom vaša Shopify trgovina ***{storeDomain}*** povezana s vašim Chatwoot radnim prostorom. Evo što možete raditi:\n\n**Pratite narudžbe u razgovorima:** Kada otvorite razgovor, Shopify bočna traka automatski će prikazati nedavne narudžbe kupca na temelju njegove adrese e-pošte. Vaš tim za podršku tako odmah dobiva kontekst bez promjene kartice.\n\n**Pristupite podacima o narudžbi:** Pregledavajte status narudžbe, status obrade i ukupan iznos izravno u panelu razgovora."
+        "BODY": "Ovom je integracijom vaša Shopify trgovina ***{storeDomain}*** povezana s vašim Sebs CRM radnim prostorom. Evo što možete raditi:\n\n**Pratite narudžbe u razgovorima:** Kada otvorite razgovor, Shopify bočna traka automatski će prikazati nedavne narudžbe kupca na temelju njegove adrese e-pošte. Vaš tim za podršku tako odmah dobiva kontekst bez promjene kartice.\n\n**Pristupite podacima o narudžbi:** Pregledavajte status narudžbe, status obrade i ukupan iznos izravno u panelu razgovora."
       },
       "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
       "PENDING_INSTALL": {
@@ -118,7 +118,7 @@
       }
     },
     "HEADER": "Integrations",
-    "DESCRIPTION": "Chatwoot integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
+    "DESCRIPTION": "Sebs CRM integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
     "LEARN_MORE": "Learn more about integrations",
     "LOADING": "Fetching integrations",
     "SEARCH_PLACEHOLDER": "Search integrations...",
@@ -134,7 +134,7 @@
       "LEARN_MORE": "Learn more about webhooks",
       "PAYWALL": {
         "TITLE": "Webhookovi su dostupni u plaćenim paketima",
-        "AVAILABLE_ON": "Koristite webhookove za primanje događaja sa svojeg Chatwoot računa u stvarnom vremenu.",
+        "AVAILABLE_ON": "Koristite webhookove za primanje događaja sa svojeg Sebs CRM računa u stvarnom vremenu.",
         "UPGRADE_PROMPT": "Prijeđite na paket Startups, Business ili Enterprise za korištenje webhookova.",
         "UPGRADE_NOW": "Nadogradi sada",
         "CANCEL_ANYTIME": "Paket možete promijeniti ili otkazati u bilo kojem trenutku."
@@ -152,7 +152,7 @@
       "NO_RESULTS": "No webhooks found matching your search",
       "FORM": {
         "CANCEL": "Odustani",
-        "DESC": "Webhook events provide you the realtime information about what's happening in your Chatwoot account. Please enter a valid URL to configure a callback.",
+        "DESC": "Webhook events provide you the realtime information about what's happening in your Sebs CRM account. Please enter a valid URL to configure a callback.",
         "SUBSCRIPTIONS": {
           "LABEL": "Events",
           "EVENTS": {
@@ -187,7 +187,7 @@
       "HEADER_BTN_TXT": "Add new webhook",
       "LOADING": "Fetching attached webhooks",
       "SEARCH_404": "There are no items matching this query",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Chatwoot. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
+      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Sebs CRM. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
       "LIST": {
         "404": "There are no webhooks configured for this account.",
         "TITLE": "Manage webhooks",
@@ -235,7 +235,7 @@
       },
       "HELP_TEXT": {
         "TITLE": "Using Slack Integration",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Chatwoot. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Chatwoot under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
+        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Sebs CRM. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Sebs CRM under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
         "BODY_ALERT": "Ovom će se integracijom svi vaši dolazni razgovori sinkronizirati s kanalom ***{selectedChannelName}*** u vašem Slack radnom prostoru kako bi ih vaš tim mogao preuzeti čim stignu.\n\nIntegracija je postavljena na **Samo obavijesti**, što znači da je Slack nit prostor za internu raspravu. Sve što vaš tim ondje objavi ostaje u Slacku i nikada se ne šalje kupcu.\n\n**Odgovorite kupcu iz Chatwoota:** Otvorite razgovor putem poveznice podijeljene u niti i odgovorite iz Chatwootove nadzorne ploče. Odgovori i privatne bilješke dodani u Chatwootu i dalje se prikazuju u Slack niti kako bi svi bili u tijeku.",
         "SELECTED": "selected"
       },
@@ -258,7 +258,7 @@
         "OPTION_LABEL": "Select a channel",
         "UPDATE": "Ažuriraj",
         "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Chatwoot. However, the integration is currently inactive. To activate the integration and connect a channel to Chatwoot, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Chatwoot app to the Slack channel before proceeding with this step.",
+        "DESCRIPTION": "Your Slack workspace is now linked with Sebs CRM. However, the integration is currently inactive. To activate the integration and connect a channel to Sebs CRM, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Sebs CRM app to the Slack channel before proceeding with this step.",
         "ATTENTION_REQUIRED": "Attention required",
         "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
       },
@@ -360,7 +360,7 @@
     "DASHBOARD_APPS": {
       "TITLE": "Dashboard Apps",
       "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Chatwoot dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Chatwoot, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
+      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Sebs CRM dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Sebs CRM, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
       "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
       "LEARN_MORE": "Learn more about Dashboard Apps",
       "COUNT": "{n} dashboard app | {n} dashboard apps",
@@ -1773,7 +1773,7 @@
           "ADD": "Dodaj potvrđenu adresu e-pošte",
           "EMAIL": "Adresa e-pošte kontakta",
           "EMAIL_DESCRIPTION": "Potvrđena adresa e-pošte kontakta",
-          "HELP": "Chatwoot popunjava ovu vrijednost adresom e-pošte koju je kontakt potvrdio jednokratnim kodom. Captain je ne može vidjeti ni promijeniti u razgovorima s kupcima."
+          "HELP": "Sebs CRM popunjava ovu vrijednost adresom e-pošte koju je kontakt potvrdio jednokratnim kodom. Captain je ne može vidjeti ni promijeniti u razgovorima s kupcima."
         },
         "REQUEST_TEMPLATE": {
           "LABEL": "Request Body Template (Optional)",
@@ -1820,7 +1820,7 @@
       },
       "UPDATE_TOKEN": {
         "TITLE": "Ažuriraj token za {name}",
-        "DESCRIPTION": "Chatwoot provjerava novi token na poslužitelju prije spremanja.",
+        "DESCRIPTION": "Sebs CRM provjerava novi token na poslužitelju prije spremanja.",
         "CONFIRM": "Spremi token",
         "SUCCESS": "Token je ažuriran.",
         "ERROR": "Ažuriranje tokena nije uspjelo."
@@ -1830,7 +1830,7 @@
         "FAILED": "Prijava na poslužitelj nije uspjela. Pokušajte ponovno.",
         "ERROR": "Pokretanje prijave nije uspjelo.",
         "OPENING_TITLE": "Otvaranje prijave za {name}",
-        "OPENING_DESCRIPTION": "Chatwoot priprema prijavu na poslužitelj. Stranica za prijavu otvorit će se uskoro."
+        "OPENING_DESCRIPTION": "Sebs CRM priprema prijavu na poslužitelj. Stranica za prijavu otvorit će se uskoro."
       },
       "DELETE": {
         "TITLE": "Ukloniti {name}?",
@@ -1863,7 +1863,7 @@
         "CHANGED": "Promijenjeno na poslužitelju",
         "NO_LIVE_TOOLS": "Poslužitelj ne nudi nijedan alat.",
         "PARAMS_TITLE": "Odredite tko popunjava svaki parametar",
-        "PARAMS_DESCRIPTION": "Captain popunjava parametre na temelju razgovora. Parametri koje popunjava Chatwoot nisu vidljivi Captainu pa ih kupac ne može promijeniti.",
+        "PARAMS_DESCRIPTION": "Captain popunjava parametre na temelju razgovora. Parametri koje popunjava Sebs CRM nisu vidljivi Captainu pa ih kupac ne može promijeniti.",
         "NO_PARAMS": "Nema parametara. Captain poziva ovaj alat bez dodatnih vrijednosti.",
         "PARAM_COUNT": "{n} parametar | Parametara: {n}",
         "REQUIRED": "potreban",
@@ -1875,8 +1875,8 @@
         "FIXED_PLACEHOLDER": "Vrijednost",
         "HINTS": {
           "MODEL": "Captain popunjava ovu vrijednost na temelju razgovora.",
-          "VERIFIED_EMAIL": "Chatwoot popunjava ovo polje adresom e-pošte koju je kupac potvrdio jednokratnim kodom.",
-          "FIXED": "Chatwoot uvijek šalje ovu vrijednost.",
+          "VERIFIED_EMAIL": "Sebs CRM popunjava ovo polje adresom e-pošte koju je kupac potvrdio jednokratnim kodom.",
+          "FIXED": "Sebs CRM uvijek šalje ovu vrijednost.",
           "EMAIL": "Ova adresa e-pošte nije potvrđena. Kupac bi mogao upisati tuđu adresu.",
           "ID": "Captain popunjava ovaj ID. Kupac može navesti bilo koji ID koji zna, a vlasništvo nad zapisom ne provjerava se."
         },
@@ -1917,7 +1917,7 @@
           "HEADER_PLACEHOLDER": "Naziv zaglavlja, primjerice X-API-Key",
           "URL_PLACEHOLDER": "mcp.primjer.com/mcp",
           "NEEDS_TOKEN": "Ovaj poslužitelj zahtijeva pristupni token.",
-          "TOKEN_HELP": "Chatwoot ga pohranjuje šifrirano. Svi razgovori s kupcima koriste istu prijavu pa poslužitelj vidi zahtjeve kao da dolaze od vaše tvrtke.",
+          "TOKEN_HELP": "Sebs CRM ga pohranjuje šifrirano. Svi razgovori s kupcima koriste istu prijavu pa poslužitelj vidi zahtjeve kao da dolaze od vaše tvrtke.",
           "CUSTOM_HEADER": "Pošalji u prilagođenom zaglavlju",
           "CONNECT": "Poveži",
           "CONTINUE_TO": "Nastavi na {name}",

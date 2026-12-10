@@ -41,6 +41,7 @@ class Integrations::Hook < ApplicationRecord
   validate :validate_cloudflare_realtimekit_credentials, if: :validate_cloudflare_realtimekit_credentials?
   validate :validate_google_translate_credentials, if: -> { google_translate? && settings_changed_or_enabling? }
   validate :validate_dialogflow_configuration, if: -> { dialogflow? && settings_changed_or_enabling? }
+  validate :validate_vialog_connection, if: -> { app_id == 'vialog' && enabled? && settings_changed_or_enabling? }
   validates :app_id, uniqueness: { scope: [:account_id], unless: -> { app.present? && app.params[:allow_multiple_hooks].present? } }
 
   # TODO: This seems to be only used for slack at the moment
@@ -212,6 +213,13 @@ class Integrations::Hook < ApplicationRecord
     return if Integrations::GoogleTranslate::CredentialsValidator.valid?(self)
 
     errors.add(:base, I18n.t('errors.google_translate.invalid_credentials'))
+  end
+
+  # Testa URL + token no ViaLog ao salvar ("Testar conexão" implícito).
+  def validate_vialog_connection
+    Integrations::Vialog::Client.new(self).status
+  rescue Integrations::Vialog::Client::Error => e
+    errors.add(:base, "ViaLog: #{e.message}")
   end
 
   def settings_changed_or_enabling?

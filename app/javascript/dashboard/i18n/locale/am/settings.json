@@ -709,11 +709,11 @@
     "NO_BILLING_USER": "የክፍያ መለያዎ እየተቀየረ ነው። እባክዎ ገፅታውን ያዘምኑ እና እንደገና ይሞክሩ።.",
     "SHOPIFY": {
       "TITLE": "Billing through Shopify",
-      "DESCRIPTION": "Your Chatwoot subscription is billed and managed securely through Shopify.",
+      "DESCRIPTION": "Your Sebs CRM subscription is billed and managed securely through Shopify.",
       "UNAVAILABLE": "Shopify billing is unavailable right now. Please contact support if this continues.",
       "LOADING": "Checking your Shopify subscription...",
       "PLAN_TITLE": "Shopify subscription",
-      "PLAN_DESCRIPTION": "Choose or manage your Chatwoot plan securely in Shopify.",
+      "PLAN_DESCRIPTION": "Choose or manage your Sebs CRM plan securely in Shopify.",
       "CURRENT_PLAN": "Current plan",
       "SUBSCRIPTION_STATUS": "Status",
       "PRICE": "Price",
@@ -903,7 +903,7 @@
     }
   },
   "CREATE_ACCOUNT": {
-    "NO_ACCOUNT_WARNING": "እንደሆነ! ማንኛውም Chatwoot መለያ አልተገኘም። እባክዎ ለመቀጠል አዲስ መለያ ይፍጠሩ።.",
+    "NO_ACCOUNT_WARNING": "እንደሆነ! ማንኛውም Sebs CRM መለያ አልተገኘም። እባክዎ ለመቀጠል አዲስ መለያ ይፍጠሩ።.",
     "NEW_ACCOUNT": "አዲስ አካውንት",
     "SELECTOR_SUBTITLE": "አዲስ አካውንት ፍጠር",
     "API": {

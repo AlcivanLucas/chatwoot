@@ -33,6 +33,21 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
     head :ok
   end
 
+  # Link para o agente criar a propria senha (o mesmo do e-mail de convite),
+  # exibido ao administrador para copiar quando nao ha SMTP configurado.
+  def invite_link
+    # Logo apos o cadastro, com SMTP o convite ja foi por e-mail: nao gera outro
+    # token (invalidaria o link do e-mail).
+    return render json: { email_sent: true } if params[:after_create].present? && ENV['SMTP_ADDRESS'].present?
+
+    error = invite_link_error
+    return render json: { error: error }, status: :unprocessable_entity if error
+
+    base = ENV.fetch('FRONTEND_URL', root_url).chomp('/')
+    url = "#{base}/app/auth/password/edit?#{{ reset_password_token: @agent.send(:set_reset_password_token) }.to_query}"
+    render json: { url: url, expires_in_hours: (Devise.reset_password_within / 1.hour).to_i }
+  end
+
   def bulk_create
     emails = params[:emails]
 
@@ -49,6 +64,19 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
 
   def check_authorization
     super(User)
+  end
+
+  # Convite pendente: sempre. Usuario ja verificado: so agente (nao admin) que
+  # esta apenas nesta conta, para um admin nao assumir o acesso de outro admin
+  # nem de quem participa de outras contas.
+  def invite_link_error
+    return 'Use "Esqueceu a senha" para a sua propria conta.' if @agent.id == current_user.id
+    return 'Não é possível gerar link para um super admin.' if @agent.is_a?(SuperAdmin)
+    return unless @agent.confirmed?
+    return 'Administradores verificados devem usar "Esqueceu a senha".' if @agent.current_account_user&.administrator?
+    return if @agent.account_users.count == 1
+
+    'Este usuário já está verificado e participa de outras contas; ele deve usar "Esqueceu a senha".'
   end
 
   def fetch_agent
